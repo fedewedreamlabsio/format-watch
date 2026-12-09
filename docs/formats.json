@@ -1,0 +1,527 @@
+{
+  "period": "Dec 2–9, 2026",
+  "niche": "Indie builders",
+  "reviewedPosts": 70,
+  "reviewedCreators": 68,
+  "matchedPosts": 53,
+  "matchedCreators": 51,
+  "transcripts": 8,
+  "formats": [
+    {
+      "title": "Reveal the app and tell people where to get it",
+      "description": "Introduce the release, give people a reason to care, and tell them when or where they can try it.",
+      "creators": 13,
+      "clipCount": 14,
+      "clips": [
+        {
+          "creator": "pwrpunx01",
+          "url": "https://www.tiktok.com/@pwrpunx01/video/7716617765800430878",
+          "note": "The spoken opening describes an Instagram-style museum art app, explains onboarding and saves, then invites viewers to try it.",
+          "evidence": "Transcript and caption"
+        },
+        {
+          "creator": "quillandsteel",
+          "url": "https://www.tiktok.com/@quillandsteel/video/7717138716791196936",
+          "note": "Introduces a worldbuilding app for fantasy writers, lists features, and closes with the trial terms.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "project_1815",
+          "url": "https://www.tiktok.com/@project_1815/video/7715271095640804621",
+          "note": "Leads with the large-scale multiplayer gameplay and announces the Steam wishlist and demo.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "dominiccapaci",
+          "url": "https://www.tiktok.com/@dominiccapaci/video/7715553369980538125",
+          "note": "A bold editor comparison leads into why the creator built it for his girlfriend and where it is live.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "marcinteodoru",
+          "url": "https://www.tiktok.com/@marcinteodoru/video/7717020021997849887",
+          "note": "Announces the presale and invites viewers to follow the build and marketing journey.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "marcinteodoru",
+          "url": "https://www.tiktok.com/@marcinteodoru/video/7716740774297111838",
+          "note": "Gives the launch date, explains the distribution problem, and presents the app's value.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "webgune.cloud",
+          "url": "https://www.tiktok.com/@webgune.cloud/video/7714960856601087265",
+          "note": "Starts with a project stuck on localhost, then names Webgune and its opening date.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "dr_quackmd",
+          "url": "https://www.tiktok.com/@dr_quackmd/video/7716081665704987917",
+          "note": "Introduces a yodel melody maker among the creator's side projects and points to the live site.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "__diditee__",
+          "url": "https://www.tiktok.com/@__diditee__/video/7717184745762819336",
+          "note": "Reveals the creator's new app through a story about showing it to an Apple executive and points to the app link.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "zerotoeuro",
+          "url": "https://www.tiktok.com/@zerotoeuro/video/7715150375413697812",
+          "note": "Introduces a shared Advent calendar, explains how friends fill it, and points to the newly launched tool.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "bronsbuilds",
+          "url": "https://www.tiktok.com/@bronsbuilds/video/7715132921232837889",
+          "note": "Introduces Agnes and the work it handles, then says the tool is ready to share.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "realechostudio",
+          "url": "https://www.tiktok.com/@realechostudio/video/7717117488974073127",
+          "note": "Introduces a playable Christmas side game and explains how it fits alongside the main project.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "appmomma",
+          "url": "https://www.tiktok.com/@appmomma/video/7716272892484275469",
+          "note": "Too many live apps create the need for one app that organizes the rest.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "doublard_digital",
+          "url": "https://www.tiktok.com/@doublard_digital/video/7714857920789351688",
+          "note": "Shares a Friday launch plan for an app that consolidates five tools, then asks what people want it to do.",
+          "evidence": "Caption"
+        }
+      ]
+    },
+    {
+      "title": "Show a problem, then demo the fix",
+      "description": "Open with a job or frustration and walk through how the builder’s app handles it.",
+      "creators": 9,
+      "clipCount": 9,
+      "clips": [
+        {
+          "creator": "jaboo2fans",
+          "url": "https://www.tiktok.com/@jaboo2fans/video/7715207991812754701",
+          "note": "The spoken opening gives a teacher's request, followed by checkout, scanning and librarian approval in the built tool. The day marker appears in the caption.",
+          "evidence": "Transcript and caption"
+        },
+        {
+          "creator": "ariane.gif",
+          "url": "https://www.tiktok.com/@ariane.gif/video/7717007305853734183",
+          "note": "Shows the job of turning a photo into a font, then explains upload, letter creation and export.",
+          "evidence": "Transcript and caption"
+        },
+        {
+          "creator": "flavor_809",
+          "url": "https://www.tiktok.com/@flavor_809/video/7716154849733184788",
+          "note": "Opens on browsing recipe blogs, describes browsing and saving in the app, and asks for an early-access comment.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "officialbasebuddies",
+          "url": "https://www.tiktok.com/@officialbasebuddies/video/7716969062328257805",
+          "note": "Opens on starting over as a Navy spouse, explains how the app matches friends by area and interests, and ends with the local launch.",
+          "evidence": "Transcript and caption"
+        },
+        {
+          "creator": "harrison.dev",
+          "url": "https://www.tiktok.com/@harrison.dev/video/7716620492676926750",
+          "note": "Explains how a recipe importer built to skip text and ads expanded into shared cookbooks and meal planning.",
+          "evidence": "Transcript and caption"
+        },
+        {
+          "creator": "allysonashekun",
+          "url": "https://www.tiktok.com/@allysonashekun/video/7715816367147994399",
+          "note": "Uses a smart-fridge app built in one afternoon to demonstrate how the creator finds meal ideas.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "hotliterati",
+          "url": "https://www.tiktok.com/@hotliterati/video/7714589368144514335",
+          "note": "Starts with reading and writing more, then explains how a reader sets a deadline, runs a session, and rates a book.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "redbluejhandmade",
+          "url": "https://www.tiktok.com/@redbluejhandmade/video/7716673616657583373",
+          "note": "Explains the hassle of juggling tools and walks through the business dashboard built to manage orders, invoices and fulfillment.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "appmomma",
+          "url": "https://www.tiktok.com/@appmomma/video/7716272892484275469",
+          "note": "Too many live apps create the need for one app that organizes the rest.",
+          "evidence": "Caption"
+        }
+      ]
+    },
+    {
+      "title": "Show the numbers, then explain the tactic",
+      "description": "Use a concrete launch, growth, or build figure to introduce the account of what the creator tried.",
+      "creators": 9,
+      "clipCount": 9,
+      "clips": [
+        {
+          "creator": "havarihq",
+          "url": "https://www.tiktok.com/@havarihq/video/7716980404548537622",
+          "note": "Reports launch views, signups and zero signups from email, then invites builders to discuss their own challenges.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "chris.raroque",
+          "url": "https://www.tiktok.com/@chris.raroque/video/7716275106183400717",
+          "note": "Part 10 compares feature adoption with and without email, then describes targeting non-users and maintaining a changelog.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "codewithbeto",
+          "url": "https://www.tiktok.com/@codewithbeto/video/7713798121783872798",
+          "note": "Part 9 shares three-day downloads, purchases and revenue, then explains which launch tactics the builder would repeat.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "thekaiwood",
+          "url": "https://www.tiktok.com/@thekaiwood/video/7716416553926790430",
+          "note": "Day 5 of a public challenge reports three products shipped, test and audit results, and what the creator changed after rejections.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "tom.developer",
+          "url": "https://www.tiktok.com/@tom.developer/video/7715124025177017622",
+          "note": "Leads with 7,000 GitHub stars, then describes the data sources and software stack and invites reuse.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "swerikcodes",
+          "url": "https://www.tiktok.com/@swerikcodes/video/7716934297667980552",
+          "note": "Promises a one-year account of earnings and the costs of scaling an app to 23,000 users.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "luxury_str_doctor",
+          "url": "https://www.tiktok.com/@luxury_str_doctor/video/7716983983845723412",
+          "note": "Compares a nine-month developer quote with a nine-day build and describes the tool members now use.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "marcinteodoru",
+          "url": "https://www.tiktok.com/@marcinteodoru/video/7715978248911441165",
+          "note": "Reports presale conversion in five hours and lays out demand, beta and presale as the launch steps.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "maximustohimself",
+          "url": "https://www.tiktok.com/@maximustohimself/video/7715204811351690527",
+          "note": "Opens with time and tokens used on a build, then walks through the creator's workflow.",
+          "evidence": "Caption"
+        }
+      ]
+    },
+    {
+      "title": "Numbered build update",
+      "description": "Open with a day or part number and give one concrete update from an ongoing build.",
+      "creators": 7,
+      "clipCount": 7,
+      "clips": [
+        {
+          "creator": "maivie.notes",
+          "url": "https://www.tiktok.com/@maivie.notes/video/7717156776017267982",
+          "note": "Day 3 of a wheel challenge. The wheel picks a habit tracker, the creator builds one, and asks what to build next.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "mightymouse.cs",
+          "url": "https://www.tiktok.com/@mightymouse.cs/video/7716772710579195137",
+          "note": "Day 7 picks an NBA calculator, describes a build that did not go to plan, and invites viewers back for day 8.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "thekaiwood",
+          "url": "https://www.tiktok.com/@thekaiwood/video/7716416553926790430",
+          "note": "Day 5 of a public challenge reports three products shipped, test and audit results, and what the creator changed after rejections.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "nkandeo",
+          "url": "https://www.tiktok.com/@nkandeo/video/7717250891052617012",
+          "note": "Part 9 presents the checklist for getting an app companion ready.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "jake_software",
+          "url": "https://www.tiktok.com/@jake_software/video/7716652248872357133",
+          "note": "Day 14 records a fixed bug and jokes about promising four features.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "mei.buildsapps",
+          "url": "https://www.tiktok.com/@mei.buildsapps/video/7716365233803070734",
+          "note": "Day 42 records one user and zero churn with a self-deprecating reaction.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "iamkorza",
+          "url": "https://www.tiktok.com/@iamkorza/video/7717038994931862792",
+          "note": "Part 5 shares a shift from helping freelancers work faster to helping them find clients.",
+          "evidence": "Caption"
+        }
+      ]
+    },
+    {
+      "title": "First customer or user, then the reaction",
+      "description": "Announce an early user or payment milestone and show what it felt like for the builder.",
+      "creators": 6,
+      "clipCount": 6,
+      "clips": [
+        {
+          "creator": "hooyouknow_",
+          "url": "https://www.tiktok.com/@hooyouknow_/video/7716170132313230631",
+          "note": "Marks the moment the first 50 testers turned a project into something people actually used.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "ben.ships.code",
+          "url": "https://www.tiktok.com/@ben.ships.code/video/7717150804209274133",
+          "note": "The first customer payment lands in Stripe and the creator reacts.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "stormclipapp",
+          "url": "https://www.tiktok.com/@stormclipapp/video/7715492733682601237",
+          "note": "Celebrates landing the first paying customer inside the target time frame.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "indie_makert",
+          "url": "https://www.tiktok.com/@indie_makert/video/7715322593485638925",
+          "note": "Goes from zero users yesterday to one paying user today and celebrates.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "daily.routines.ma",
+          "url": "https://www.tiktok.com/@daily.routines.ma/video/7716827101000748302",
+          "note": "Announces the first paying enterprise customer and celebrates.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "the.code.nomad",
+          "url": "https://www.tiktok.com/@the.code.nomad/video/7715220027611352341",
+          "note": "The first paid webhook lands and the creator reacts.",
+          "evidence": "Caption"
+        }
+      ]
+    },
+    {
+      "title": "Announce the rollout and invite participation",
+      "description": "Give the launch or availability context, then ask viewers to test, follow, or take another specific action.",
+      "creators": 5,
+      "clipCount": 5,
+      "clips": [
+        {
+          "creator": "supertrailhikes",
+          "url": "https://www.tiktok.com/@supertrailhikes/video/7716998727969279254",
+          "note": "Gives a planned iOS date, asks for beta testers to shape the product, and gives a comment keyword.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "partnsports",
+          "url": "https://www.tiktok.com/@partnsports/video/7711148930880245014",
+          "note": "Gives the solo developer's launch countdown and asks viewers to DM to join the launch team.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "doublard_digital",
+          "url": "https://www.tiktok.com/@doublard_digital/video/7714857920789351688",
+          "note": "Shares a Friday launch plan for an app that consolidates five tools, then asks what people want it to do.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "marcinteodoru",
+          "url": "https://www.tiktok.com/@marcinteodoru/video/7717020021997849887",
+          "note": "Announces the presale and invites viewers to follow the build and marketing journey.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "pwrpunx01",
+          "url": "https://www.tiktok.com/@pwrpunx01/video/7716617765800430878",
+          "note": "The spoken opening describes an Instagram-style museum art app, explains onboarding and saves, then invites viewers to try it.",
+          "evidence": "Transcript and caption"
+        }
+      ]
+    },
+    {
+      "title": "Something went wrong, so we changed course",
+      "description": "Show the setback, identify what the builder learned, and give the change they made or plan to make.",
+      "creators": 4,
+      "clipCount": 4,
+      "clips": [
+        {
+          "creator": "andreasink",
+          "url": "https://www.tiktok.com/@andreasink/video/7716782419839290638",
+          "note": "Conversion tanked after shipping. The builder replays onboarding, identifies unclear wording, and explains what to iterate.",
+          "evidence": "Transcript and caption"
+        },
+        {
+          "creator": "citizensenator",
+          "url": "https://www.tiktok.com/@citizensenator/video/7714843520606932254",
+          "note": "Nobody came after the first build. The founder now asks first and invites people into early access.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "ridehovr",
+          "url": "https://www.tiktok.com/@ridehovr/video/7717025446214274312",
+          "note": "A planned slow build gives way to launch-day pressure and a decision to build in-house.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "fitnect.my",
+          "url": "https://www.tiktok.com/@fitnect.my/video/7715789776401534216",
+          "note": "A beta tester asks about blocking holiday dates. The builders observe the friction and explain the UI changes it informs.",
+          "evidence": "Caption"
+        }
+      ]
+    },
+    {
+      "title": "Show the setbacks before the shipping payoff",
+      "description": "Lead with the struggle, then reveal a tangible shipping milestone such as App Store approval or a beta install.",
+      "creators": 4,
+      "clipCount": 4,
+      "clips": [
+        {
+          "creator": "lowanders",
+          "url": "https://www.tiktok.com/@lowanders/video/7715138946593803551",
+          "note": "Seven months, 13 rejections and 25 builds lead to App Store approval.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "buttonwood.trial.co",
+          "url": "https://www.tiktok.com/@buttonwood.trial.co/video/7716818283688758559",
+          "note": "A truck driver describes failed builds and finally installing his own iPhone app before internal beta.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "themichaelreeves",
+          "url": "https://www.tiktok.com/@themichaelreeves/video/7717268113267395870",
+          "note": "Eight months and 17 attempts lead to the App Store approval notification and the founder's reaction.",
+          "evidence": "Caption"
+        },
+        {
+          "creator": "lizbridges_",
+          "url": "https://www.tiktok.com/@lizbridges_/video/7715625210250071326",
+          "note": "Opens with being unqualified for two ambitious builds and ends on the app being live.",
+          "evidence": "Caption"
+        }
+      ]
+    }
+  ],
+  "outside": [
+    {
+      "creator": "losavoen",
+      "url": "https://www.tiktok.com/@losavoen/video/7717062065906535701",
+      "note": "Introduces the Miami trip app, tours what it includes, and names the tools used to build it.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "saschakeitz",
+      "url": "https://www.tiktok.com/@saschakeitz/video/7716711692691934495",
+      "note": "Traces a personal gap through one year of building to 11,000 users and the founder's mission.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "moneymoveswithlydia",
+      "url": "https://www.tiktok.com/@moneymoveswithlydia/video/7717034010827967758",
+      "note": "Asks viewers to comment to join the waitlist, introduces the finance app, and explains the founder's motivation.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "izakgamestudio",
+      "url": "https://www.tiktok.com/@izakgamestudio/video/7716933272458005773",
+      "note": "Introduces a solo developer's co-op RPG, describes the premise, and asks for wishlists ahead of the demo.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "beesieboe",
+      "url": "https://www.tiktok.com/@beesieboe/video/7716407326449749279",
+      "note": "Shows an unfinished desktop pet concept and asks whether anyone would want it.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "slacked.co",
+      "url": "https://www.tiktok.com/@slacked.co/video/7717002395187793165",
+      "note": "Shares one day's Stripe receipt of two payments and a short operating context.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "narasiroleplay.id",
+      "url": "https://www.tiktok.com/@narasiroleplay.id/video/7716935975909297409",
+      "note": "Announces the new roleplay feature, explains the player interactions it enables, and invites players to use it.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "jacob_does_ai",
+      "url": "https://www.tiktok.com/@jacob_does_ai/video/7716659684869967135",
+      "note": "Gives the origin of a home app, explains the build setup, and shares a snapshot of development progress.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "praxis_ali",
+      "url": "https://www.tiktok.com/@praxis_ali/video/7717122156479384863",
+      "note": "Introduces a software idea story. The caption gives the hook and limited structure.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "apolliosapp",
+      "url": "https://www.tiktok.com/@apolliosapp/video/7716055207481838878",
+      "note": "Describes the idea for a commerce product and its logistics background.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "moha_builds",
+      "url": "https://www.tiktok.com/@moha_builds/video/7717015109423369490",
+      "note": "Opens with an app that has downloads and little feedback, then asks the viewer to try it and reply.",
+      "evidence": "Transcript and caption"
+    },
+    {
+      "creator": "lift_and_sprint",
+      "url": "https://www.tiktok.com/@lift_and_sprint/video/7717087485515336982",
+      "note": "Reflects on marketing being the hardest part after building. The caption describes the realization.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "holokept",
+      "url": "https://www.tiktok.com/@holokept/video/7716799295629954335",
+      "note": "Spoken opening celebrates the first user, followed by binder features and an invitation to try the app.",
+      "evidence": "Transcript and caption"
+    },
+    {
+      "creator": "danielbuilds_",
+      "url": "https://www.tiktok.com/@danielbuilds_/video/7717167242785475853",
+      "note": "Reports the first 100 users and adds the acquisition constraint of zero ad spend.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "lukas_hacks",
+      "url": "https://www.tiktok.com/@lukas_hacks/video/7717186733355322638",
+      "note": "Reports onboarding the first 10 through DMs and names the manual approach.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "the.ralli.app",
+      "url": "https://www.tiktok.com/@the.ralli.app/video/7714768142353861901",
+      "note": "Reflects on the difference between building an app and a business after two weeks. The caption gives a general takeaway.",
+      "evidence": "Caption"
+    },
+    {
+      "creator": "technogalll",
+      "url": "https://www.tiktok.com/@technogalll/video/7717107360350653726",
+      "note": "Announces the pet-care app and tells the frustrating experience and family conversation that prompted it.",
+      "evidence": "Caption"
+    }
+  ]
+}

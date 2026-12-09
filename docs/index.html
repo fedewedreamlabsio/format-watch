@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover repeatable TikTok formats from real indie-builder posts. See the structure, creator counts, and original clips behind each format.">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Format Watch — TikTok formats for indie builders</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#formats">Skip to formats</a>
+  <header class="site-header">
+    <div class="page header-inner">
+      <a class="brand" href="./" aria-label="Format Watch home">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Format Watch</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#formats">Formats</a>
+        <a href="#method">Method</a>
+        <a href="https://github.com/fedewedreamlabsio/format-watch">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="period">Indie builders · Dec 2–9, 2026</p>
+        <h1 id="headline">Find your next<br><em>TikTok format.</em></h1>
+        <p class="lede">See how builders turn launches, product demos, and growing pains into posts. Every format links to the clips behind it.</p>
+        <a class="primary" href="#formats">Explore the formats</a>
+      </div>
+      <dl class="study-metrics" aria-label="Study coverage">
+        <div><dt>Posts reviewed</dt><dd>70</dd></div>
+        <div><dt>Distinct creators</dt><dd>68</dd></div>
+        <div><dt>Recurring formats</dt><dd>8</dd></div>
+      </dl>
+    </section>
+
+    <section id="formats" class="feed" aria-labelledby="format-title">
+      <div class="feed-header">
+        <div>
+          <h2 id="format-title">Discovered formats</h2>
+          <p>Creator counts from the seven-day study.</p>
+        </div>
+        <label class="search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Search formats</span>
+          <input type="search" id="query" placeholder="Find a format" autocomplete="off">
+        </label>
+      </div>
+      <p class="status" id="status" role="status">Loading formats…</p>
+      <div id="grid" class="grid"></div>
+      <noscript><p>JavaScript loads the formats and source clips.</p></noscript>
+    </section>
+
+    <section id="method" class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How we found them</h2>
+      <p>We reviewed 70 TikToks about building and launching software, along with eight available transcripts. A format qualified when the same storytelling sequence appeared across at least three creators.</p>
+      <p>53 clips supported the eight formats on this page. One clip can support more than one format. Each clip’s label shows which evidence informed the match.</p>
+      <details id="other-clips" hidden>
+        <summary>See the other 17 posts in the study</summary>
+        <ul class="clips" id="outside-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page footer-inner">
+      <a href="./" class="footer-brand">Format Watch</a>
+      <a href="https://monid.ai/tools/tiktok">Public TikTok data via Monid</a>
+    </div>
+  </footer>
+</body>
+</html>

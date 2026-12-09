@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find repeatable TikTok video formats and see the evidence behind their growth.">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Format Watch — Rising TikTok formats</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#formats">Skip to formats</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Format Watch home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Format Watch</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#formats">Explore</a>
+        <button class="nav-link" type="button" data-method>How it works</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-image art art-hero" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-topic"><span aria-hidden="true"></span>TikTok format discovery</p>
+        <h1 id="page-title">Find your next<br><em>TikTok format.</em></h1>
+        <p class="hero-description">Explore repeatable video ideas, see why they’re gaining traction, and make them your own.</p>
+        <a class="hero-action" href="#formats">Explore formats <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="formats" class="feed" aria-labelledby="feed-title">
+      <div class="feed-heading">
+        <div>
+          <h2 id="feed-title">Rising formats</h2>
+          <p id="feed-scope" class="scope">Creator tips · 7-day window</p>
+        </div>
+        <div class="feed-switch" role="group" aria-label="Feed source">
+          <button type="button" data-mode="live" aria-pressed="false"><span class="source-dot" aria-hidden="true"></span>Live</button>
+          <button type="button" data-mode="sample" aria-pressed="false">Sample</button>
+        </div>
+      </div>
+
+      <div class="feed-toolbar">
+        <p id="feed-status" class="feed-status" role="status">Loading formats…</p>
+        <div class="filters">
+          <label class="search-control">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Search formats</span>
+            <input id="format-search" type="search" placeholder="Search formats" autocomplete="off">
+          </label>
+          <label class="sort-control">
+            <span class="visually-hidden">Sort formats</span>
+            <select id="format-sort">
+              <option value="score">Format score</option>
+              <option value="viewsPerHour">Views gained</option>
+              <option value="creators">Creator count</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="format-grid" class="format-grid" aria-live="polite"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h3 id="empty-title"></h3>
+        <p id="empty-description"></p>
+        <button id="empty-action" class="secondary-button" type="button"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Format Watch</span>
+      <a href="https://monid.ai/tools/tiktok" target="_blank" rel="noopener noreferrer">Public TikTok data via Monid <span class="external-arrow" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+  <dialog id="format-dialog" class="format-dialog" aria-labelledby="detail-title">
+    <div class="dialog-top">
+      <span id="detail-source" class="detail-source"></span>
+      <form method="dialog"><button class="close-button" aria-label="Close format details">×</button></form>
+    </div>
+    <div id="format-detail" class="format-detail"></div>
+  </dialog>
+
+  <dialog id="method-dialog" class="method-dialog" aria-labelledby="method-title">
+    <div class="dialog-top">
+      <h2 id="method-title">How formats are ranked</h2>
+      <form method="dialog"><button class="close-button" aria-label="Close methodology">×</button></form>
+    </div>
+    <div class="method-content">
+      <p>We look for repeatable structures in public TikTok captions and available transcripts. The feed covers the past seven days of videos in the tracked niche.</p>
+      <dl class="method-signals">
+        <div><dt>50% · View growth</dt><dd>View gains per hour relative to other videos in the sample, grouped by age when enough data is available.</dd></div>
+        <div><dt>30% · Creator adoption</dt><dd>The share of observed creators who picked up the format in the past three days.</dd></div>
+        <div><dt>20% · Sharing</dt><dd>Shares per view compared with other measured videos, where counts are available.</dd></div>
+      </dl>
+      <p>A format needs comparable view measurements from at least three different creators. We take measurements several hours apart and show the creators and example videos behind each result.</p>
+      <p class="method-note">Sample mode uses illustrative scores and links to searches you can try.</p>
+    </div>
+  </dialog>
+</body>
+</html>
