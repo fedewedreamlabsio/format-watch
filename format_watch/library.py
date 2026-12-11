@@ -1,6 +1,7 @@
 """Refresh the public, evidence-backed library within Monid's free quota."""
 
 import argparse
+import base64
 import getpass
 import json
 import logging
@@ -12,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import product
 from pathlib import Path
 from threading import Lock
+from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, build_opener
 
@@ -91,6 +93,31 @@ def actions_identity():
             return token
 
     return current_token
+
+
+def check_hosted_access() -> bool:
+    token = actions_identity()()
+    request = Request(
+        AUDIENCE + "/v1/run", data=b"{}",
+        headers={"X-Format-Watch-Identity": f"Bearer {token}", "Content-Type": "application/json"},
+    )
+    try:
+        with build_opener(NoRedirect()).open(request, timeout=15):
+            logger.error("The Site accepted an incomplete upstream request")
+    except HTTPError as error:
+        try:
+            detail = json.loads(error.read(1024)).get("error")
+        except (ValueError, AttributeError):
+            detail = None
+        if error.code == 400 and detail == "A zero-cost TikTok route is required":
+            logger.info("The signed GitHub job can reach the Site's zero-cost Monid routes")
+            return True
+        logger.error("The Site rejected workflow access (HTTP %s)", error.code)
+        payload = token.split(".")[1]
+        claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+        fields = ("iss", "aud", "sub", "repository_id", "ref", "workflow_ref", "event_name", "nbf", "exp")
+        logger.info("Public workflow identity fields: %s", {field: claims.get(field) for field in fields})
+    return False
 
 
 def search_posts(client, now: int) -> tuple[list[dict], int, int]:
@@ -255,8 +282,11 @@ def main():
     parser.add_argument("--library", type=Path, default=ROOT / "docs/formats.json")
     parser.add_argument("--db", type=Path, default=ROOT / "data/discovery.sqlite3")
     parser.add_argument("--prompt-key", action="store_true", help="Read the Monid key without echo.")
+    parser.add_argument("--check-hosted-access", action="store_true", help="Verify GitHub-to-Site access without a Monid call.")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    if args.check_hosted_access:
+        return 0 if check_hosted_access() else 1
     key = getpass.getpass("Monid API key: ").strip() if args.prompt_key else os.getenv("MONID_API_KEY", "").strip()
     if not key and "ACTIONS_ID_TOKEN_REQUEST_URL" not in os.environ:
         parser.error("Provide MONID_API_KEY in the process environment or use --prompt-key.")

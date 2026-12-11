@@ -33,9 +33,9 @@ class Models:
                 beats = (lines[first].removeprefix("source for "), lines[second].removeprefix("source for "))
                 across[beats].append([clip, first + 1, second + 1])
         if not across:
-            return {"beats": [], "matches": []}
+            return {"beats": [], "matches": ""}
         beats, matches = max(across.items(), key=lambda entry: len(entry[1]))
-        return {"beats": list(beats), "matches": matches}
+        return {"beats": list(beats), "matches": ",".join(":".join(map(str, match)) for match in matches)}
 
 
 def post(video_id, creator, actions=("draw a diagram", "explain the connection"), stamp=NOW):

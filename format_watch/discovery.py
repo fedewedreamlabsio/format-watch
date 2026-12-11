@@ -1,6 +1,7 @@
 """Find recurring ordered patterns and extend the published library."""
 
 import hashlib
+import re
 from datetime import datetime, timezone
 from itertools import combinations
 
@@ -88,10 +89,11 @@ def sourced_format(posts: list[dict], models) -> dict | None:
         return None
 
     clips, seen = [], set()
-    for match in proposal.get("matches", []):
-        if not isinstance(match, list) or len(match) != 3 or any(type(i) is not int for i in match):
+    for candidate in proposal.get("matches", "").split(",")[:NEIGHBORHOOD_SIZE]:
+        match = re.fullmatch(r"\s*([0-9]{1,2})\s*:\s*([0-9]{1,2})\s*:\s*([0-9]{1,2})\s*", candidate)
+        if match is None:
             continue
-        index, line_a, line_b = match
+        index, line_a, line_b = map(int, match.groups())
         if not 1 <= index <= len(posts) or not 1 <= line_a < line_b <= len(sources[index - 1]):
             continue
         post, lines = posts[index - 1], sources[index - 1]
