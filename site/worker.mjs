@@ -14,16 +14,22 @@ let keys;
 let keysExpire = 0;
 
 function decode(part) {
-  return Uint8Array.from(atob(part.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
+  const base64 = part.replaceAll("-", "+").replaceAll("_", "/");
+  return Uint8Array.from(atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
 }
 
 function jsonPart(part) {
   return JSON.parse(new TextDecoder().decode(decode(part)));
 }
 
-export async function allowedWorkflow(authorization, fetchKeys = fetch, now = Date.now() / 1000) {
+export async function allowedWorkflow(authorization, fetchKeys = (url, options) => fetch(url, options), now = Date.now() / 1000, onReject = () => {}) {
   const match = /^Bearer ([\w-]{1,2048})\.([\w-]{1,8192})\.([\w-]{1,2048})$/.exec(authorization || "");
-  if (!match) return false;
+  function reject(reason) {
+    onReject(reason);
+    return false;
+  }
+  if (!match) return reject(authorization ? "malformed identity" : "identity missing");
+  let stage = "parse token";
   try {
     const [, head, body, signature] = match;
     const { alg, kid } = jsonPart(head);
@@ -37,21 +43,25 @@ export async function allowedWorkflow(authorization, fetchKeys = fetch, now = Da
       !["schedule", "workflow_dispatch"].includes(claims.event_name) ||
       !Number.isInteger(claims.exp) || claims.exp <= now ||
       !Number.isInteger(claims.nbf) || claims.nbf > now + 10 || claims.exp - claims.nbf > 600
-    ) return false;
+    ) return reject("identity claims rejected");
     if (!keys || now >= keysExpire) {
+      stage = "fetch GitHub verification keys";
       const response = await fetchKeys(OIDC_ISSUER + "/.well-known/jwks", { redirect: "error" });
-      if (!response.ok) return false;
+      if (!response.ok) return reject("GitHub verification keys returned HTTP " + response.status);
       const current = (await response.json()).keys;
-      if (!Array.isArray(current)) return false;
+      if (!Array.isArray(current)) return reject("GitHub verification keys were invalid");
       keys = current;
       keysExpire = now + 300;
     }
     const jwk = keys.find((key) => key.kid === kid && key.kty === "RSA");
-    if (!jwk) return false;
+    if (!jwk) return reject("signing key not found");
+    stage = "import GitHub signing key";
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, decode(signature), new TextEncoder().encode(head + "." + body));
+    stage = "verify GitHub signature";
+    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, decode(signature), new TextEncoder().encode(head + "." + body))
+      || reject("invalid GitHub signature");
   } catch {
-    return false;
+    return reject(stage + " failed");
   }
 }
 
@@ -79,7 +89,9 @@ function freeInput(value) {
 }
 
 async function monidRequest(request, path, env) {
-  if (!await allowedWorkflow(request.headers.get("X-Format-Watch-Identity"))) return status(401, "Workflow authorization required");
+  const identity = request.headers.get("X-Format-Watch-Identity");
+  const reportFailure = identity ? (reason) => console.warn("Refresh identity: " + reason) : undefined;
+  if (!await allowedWorkflow(identity, undefined, undefined, reportFailure)) return status(401, "Workflow authorization required");
   if (!env.MONID_API_KEY) return status(503, "Collection credential unavailable");
   const headers = { "Accept": "application/json", "Authorization": "Bearer " + env.MONID_API_KEY };
   let body;

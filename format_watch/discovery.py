@@ -1,129 +1,98 @@
 """Find recurring ordered patterns and extend the published library."""
 
 import hashlib
-import re
 from datetime import datetime, timezone
 from itertools import combinations
 
-from .annotate import action_label, evidence_lines
 from .config import DAY
 from .monid import VIDEO_PATH, parse_time
 
 CREATOR_MINIMUM = 3
-BEAT_SIMILARITY = 0.48
-PAIR_SIMILARITY = 0.61
-NEIGHBORHOOD_SIZE = 8
-MAX_NEIGHBORHOODS = 18
+MATCH_BEAT_SIMILARITY = 0.34
+MATCH_PAIR_SIMILARITY = 0.44
+MERGE_BEAT_SIMILARITY = 0.48
+MERGE_PAIR_SIMILARITY = 0.61
+MAX_PATTERN_REVIEWS = 18
 
 
 def iso(stamp: int) -> str:
     return datetime.fromtimestamp(stamp, timezone.utc).isoformat()
 
 
-def pattern_score(a: tuple[str, str], b: tuple[str, str], vectors: dict) -> float:
-    scores = [float(vectors[left] @ vectors[right]) for left, right in zip(a, b)]
-    average = sum(scores) / len(scores)
-    return average if min(scores) >= BEAT_SIMILARITY and average >= PAIR_SIMILARITY else 0
+def pattern_score(
+    a: tuple[str, str], b: tuple[str, str], similarities: dict,
+    beat_minimum=MATCH_BEAT_SIMILARITY, pair_minimum=MATCH_PAIR_SIMILARITY,
+) -> float:
+    first = similarities[a[0], b[0]]
+    second = similarities[a[1], b[1]]
+    average = (first + second) / 2
+    return average if min(first, second) >= beat_minimum and average >= pair_minimum else 0
 
 
-def evidence_neighborhoods(posts: list[dict], models):
-    """Retrieve similar sequences for comparison without prespecifying a format."""
-    phrases = [[action for action, _ in post["beats"]] for post in posts]
-    vectors = models.embed([action for group in phrases for action in group])
-    pairs = [list(combinations(group, 2)) for group in phrases]
-    distances = [[] for _ in posts]
-    for first, second in combinations(range(len(posts)), 2):
-        if posts[first]["creator"] == posts[second]["creator"]:
+def beat_similarities(phrases: list[str], models) -> dict:
+    vectors = models.embed(phrases)
+    scores = {(word, word): 1.0 for word in vectors}
+    for a, b in combinations(vectors, 2):
+        scores[a, b] = scores[b, a] = float(vectors[a] @ vectors[b])
+    return scores
+
+
+def patterns(posts: list[dict], models) -> list[dict]:
+    """Find ordered beat pairs repeated by three or more independent creators."""
+    pairs_by_post = [list(combinations(post["beats"], 2)) for post in posts]
+    similarities = beat_similarities([label for post in posts for label, _ in post["beats"]], models)
+    seeds = dict.fromkeys((a, b) for pairs in pairs_by_post for (a, _), (b, _) in pairs)
+    candidates = {}
+    for pair in seeds:
+        hits = {}
+        for post, pairs in zip(posts, pairs_by_post):
+            best, evidence = 0, None
+            for (a, quote_a), (b, quote_b) in pairs:
+                score = pattern_score(pair, (a, b), similarities)
+                if score > best:
+                    best, evidence = score, ((a, quote_a), (b, quote_b))
+            if evidence and (post["creator"] not in hits or best > hits[post["creator"]][0]):
+                hits[post["creator"]] = (best, post, evidence)
+        if len(hits) < CREATOR_MINIMUM:
             continue
-        scores = {
-            (a, b): float(vectors[a] @ vectors[b])
-            for a in phrases[first] for b in phrases[second]
-        }
-        similarity = max(
-            (scores[a, c] + scores[b, d]) / 2
-            for (a, b) in pairs[first] for (c, d) in pairs[second]
-        )
-        distances[first].append((similarity, second))
-        distances[second].append((similarity, first))
+        members = frozenset(post["id"] for _, post, _ in hits.values())
+        mean = sum(score for score, _, _ in hits.values()) / len(hits)
+        if members not in candidates or mean > candidates[members][0]:
+            candidates[members] = mean, list(hits.values())
 
-    candidates = []
-    for anchor, nearby in enumerate(distances):
-        members = [anchor]
-        creators = {posts[anchor]["creator"]}
-        strengths = []
-        for similarity, index in sorted(nearby, reverse=True):
-            if posts[index]["creator"] in creators:
-                continue
-            members.append(index)
-            creators.add(posts[index]["creator"])
-            strengths.append(similarity)
-            if len(members) == NEIGHBORHOOD_SIZE:
-                break
-        if len(members) >= CREATOR_MINIMUM:
-            candidates.append((members, strengths[CREATOR_MINIMUM - 2]))
-
-    covered, tried = set(), []
-    while candidates and len(tried) < MAX_NEIGHBORHOODS:
-        choice = max(
-            range(len(candidates)),
-            key=lambda index: (len(set(candidates[index][0]) - covered), candidates[index][1]),
-        )
-        members, _ = candidates.pop(choice)
-        member_set = set(members)
-        if any(len(member_set & previous) >= min(len(member_set), len(previous)) - 1 for previous in tried):
+    ranked = sorted(candidates.values(), key=lambda candidate: (len(candidate[1]), candidate[0]), reverse=True)
+    found = []
+    verified = {}
+    for _, hits in ranked[:MAX_PATTERN_REVIEWS]:
+        representative = sorted(hits, key=lambda hit: hit[0], reverse=True)
+        if len(representative) > 8:
+            representative = representative[:4] + representative[-4:]
+        beats = models.describe_sequence([evidence for _, _, evidence in representative])
+        if len(beats) != 2 or beats[0].casefold() == beats[1].casefold():
             continue
-        tried.append(member_set)
-        covered.update(member_set)
-        yield [posts[index] for index in members]
-
-
-def sourced_format(posts: list[dict], models) -> dict | None:
-    sources = []
-    for post in posts:
-        text = post.get("transcript") if post["evidence"] == "Spoken transcript" else post.get("caption")
-        lines = evidence_lines(text) if text else [quote for _, quote in post["beats"]]
-        sources.append(lines[:8])
-    proposal = models.shared_sequence(sources)
-    beats = [label for value in proposal.get("beats", []) if (label := action_label(value))]
-    if len(beats) != 2 or beats[0].casefold() == beats[1].casefold():
-        return None
-
-    clips, seen = [], set()
-    verified = models.verified_clips(beats, sources)
-    for candidate in verified.split(",")[:NEIGHBORHOOD_SIZE]:
-        match = re.fullmatch(r"\s*([0-9]{1,2})\s*:\s*([0-9]{1,2})\s*:\s*([0-9]{1,2})\s*", candidate)
-        if match is None:
+        supported = []
+        for _, post, pair in hits:
+            key = (tuple(beats), pair[0][1], pair[1][1])
+            if key not in verified:
+                verified[key] = models.supports_sequence(beats, pair)
+            if verified[key]:
+                supported.append((post, pair))
+        if len(supported) < CREATOR_MINIMUM:
             continue
-        index, line_a, line_b = map(int, match.groups())
-        if not 1 <= index <= len(posts) or not 1 <= line_a < line_b <= len(sources[index - 1]):
-            continue
-        post, lines = posts[index - 1], sources[index - 1]
-        if post["id"] in seen:
-            continue
-        seen.add(post["id"])
-        clips.append({
+        clips = [{
             "url": post["url"],
             "creator": post["creator"],
             "postedAt": iso(post["posted_at"]),
             "evidence": post["evidence"],
-            "quotes": [lines[line_a - 1][:160], lines[line_b - 1][:160]],
+            "quotes": [quote_a[:160], quote_b[:160]],
+        } for post, ((_, quote_a), (_, quote_b)) in supported]
+        beat_a, beat_b = beats
+        found.append({
+            "id": hashlib.sha256(f"{beat_a}\n{beat_b}".encode()).hexdigest()[:16],
+            "title": f"{beat_a[0].upper() + beat_a[1:]}, then {beat_b}",
+            "beats": beats,
+            "clips": clips,
         })
-    if len({clip["creator"] for clip in clips}) < CREATOR_MINIMUM:
-        return None
-    beat_a, beat_b = beats
-    return {
-        "id": hashlib.sha256(f"{beat_a}\n{beat_b}".encode()).hexdigest()[:16],
-        "title": f"{beat_a[0].upper() + beat_a[1:]}, then {beat_b}",
-        "beats": beats,
-        "clips": clips,
-    }
-
-
-def patterns(posts: list[dict], models) -> list[dict]:
-    found = []
-    for neighborhood in evidence_neighborhoods(posts, models):
-        if group := sourced_format(neighborhood, models):
-            found.append(group)
     return found
 
 
@@ -137,14 +106,14 @@ def merge_library(
     saved = [format_ for format_ in library["formats"] if "beats" in format_]
     study = [format_ for format_ in library["formats"] if "beats" not in format_]
     phrases = [beat for group in saved + discovered for beat in group["beats"]]
-    vectors = models.embed(phrases)
+    similarities = beat_similarities(phrases, models)
 
     for candidate in discovered:
         existing = max(
             saved, default=None,
-            key=lambda group: pattern_score(group["beats"], candidate["beats"], vectors),
+            key=lambda group: pattern_score(group["beats"], candidate["beats"], similarities, MERGE_BEAT_SIMILARITY, MERGE_PAIR_SIMILARITY),
         )
-        if existing is None or not pattern_score(existing["beats"], candidate["beats"], vectors):
+        if existing is None or not pattern_score(existing["beats"], candidate["beats"], similarities, MERGE_BEAT_SIMILARITY, MERGE_PAIR_SIMILARITY):
             saved.append(candidate)
             continue
         combined = {clip_id(clip): clip for clip in existing["clips"]}

@@ -1,8 +1,6 @@
 import json
 import tempfile
 import unittest
-from collections import defaultdict
-from itertools import combinations
 from pathlib import Path
 
 from format_watch.annotate import validated_beats
@@ -26,20 +24,11 @@ class Models:
     def embed(self, phrases):
         return {phrase: Vector(phrase) for phrase in phrases}
 
-    def shared_sequence(self, sources):
-        across = defaultdict(list)
-        for clip, lines in enumerate(sources, 1):
-            for first, second in combinations(range(len(lines)), 2):
-                beats = (lines[first].removeprefix("source for "), lines[second].removeprefix("source for "))
-                across[beats].append([clip, first + 1, second + 1])
-        if not across:
-            return {"beats": [], "matches": ""}
-        beats, matches = max(across.items(), key=lambda entry: len(entry[1]))
-        return {"beats": list(beats), "matches": ",".join(":".join(map(str, match)) for match in matches)}
+    def describe_sequence(self, examples):
+        return [action for action, _ in examples[0]]
 
-    def verified_clips(self, beats, sources):
-        proposal = self.shared_sequence(sources)
-        return proposal["matches"] if proposal["beats"] == beats else ""
+    def supports_sequence(self, beats, pair):
+        return beats == [action for action, _ in pair]
 
 
 def post(video_id, creator, actions=("draw a diagram", "explain the connection"), stamp=NOW):
