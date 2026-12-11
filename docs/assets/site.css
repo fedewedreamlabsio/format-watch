@@ -99,6 +99,7 @@ h3 { font-size: 23px; line-height: 1.2; letter-spacing: -.05em; font-weight: 800
 .clip strong { color: var(--green); font-size: 14px; overflow-wrap: anywhere; }
 .evidence { color: var(--muted); font-size: 12px; flex-shrink: 0; }
 .clip p { margin-top: 4px; font-size: 14px; line-height: 1.55; }
+.clip-quote { color: var(--muted); }
 details { margin-top: 11px; }
 summary { color: var(--green); font-size: 14px; font-weight: 800; cursor: pointer; }
 details[open] > .clips { margin-top: 10px; }

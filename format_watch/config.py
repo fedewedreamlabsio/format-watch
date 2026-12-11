@@ -17,7 +17,7 @@ REFRESH_INTERVAL = 6 * 60 * 60
 DETAIL_INTERVAL = 12 * 60 * 60
 WINDOW_DAYS = 7
 DAY = 24 * 60 * 60
-CALL_LIMITS = {"search": 24, "video": 40, "transcript": 10}
+CALL_LIMITS = {"search": 36, "video": 40, "transcript": 10}
 HOURLY_LIMIT = 50
 
 

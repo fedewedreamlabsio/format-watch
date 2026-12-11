@@ -1,6 +1,7 @@
 import json
 import re
 import time
+from collections.abc import Callable
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
@@ -32,17 +33,19 @@ class QuotaUnavailable(Exception):
 
 
 class MonidClient:
-    def __init__(self, key: str, store: Store):
+    def __init__(self, key: str | Callable[[], str], store: Store, base: str = BASE):
         self.key = key
         self.store = store
+        self.base = base
 
     def request(self, path: str, data: dict | None = None) -> tuple[int, dict]:
-        headers = {"Accept": "application/json", "Authorization": f"Bearer {self.key}"}
+        key = self.key() if callable(self.key) else self.key
+        headers = {"Accept": "application/json", "Authorization": f"Bearer {key}"}
         body = None
         if data is not None:
             headers.update({"Content-Type": "application/json", "Idempotency-Key": str(uuid4())})
             body = json.dumps(data).encode()
-        request = Request(BASE + path, data=body, headers=headers)
+        request = Request(self.base + path, data=body, headers=headers)
         try:
             response = build_opener(NoRedirect()).open(request, timeout=70 if body else 20)
         except HTTPError as error:
@@ -97,8 +100,10 @@ class MonidClient:
             raise MonidError(upstream if isinstance(upstream, int) else None)
         return run.get("output")
 
-    def search(self, query: str) -> list:
-        output = self.run("search", {"query": query, "postedWithin": "this-week", "limit": 20})
+    def search(self, query: str, sort: str = "relevance") -> list:
+        output = self.run("search", {
+            "query": query, "postedWithin": "this-week", "limit": 20, "sortBy": sort,
+        })
         if not isinstance(output, dict) or not isinstance(output.get("videos"), list):
             raise MonidError(None)
         return output["videos"]

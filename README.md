@@ -1,47 +1,39 @@
 # Format Watch
 
-Format Watch finds repeatable TikTok video structures in a niche and tracks how their public engagement changes. The public page includes format breakdowns, links, ranking evidence, and adaptable prompts.
+[Open the public Format Watch library](https://format-watch.cosmokappa.chatgpt.site)
+
+Format Watch finds repeatable storytelling sequences in TikToks by indie software builders. Each format has original clip links and counts of distinct creators. The library began with the December 2–9, 2026 study of 70 posts and eight formats.
+
+## Automatic discovery
+
+A daily GitHub Actions run searches the same 12 phrases used in the pilot. It checks the newest, most liked, and most relevant results for each phrase, filters to the previous seven days, and deduplicates by TikTok video ID. The [search queries](format_watch/library.py) cover building, launching, and finding customers for a software product.
+
+Two open-weight models run on the GitHub runner. Qwen extracts ordered storytelling beats from a caption or available spoken transcript. MiniLM compares the beats across clips. A group needs comparable evidence from at least three distinct creators. Format titles come from the strongest matching sequence. The public cards identify the source of each excerpt and show the latest seven-day creator count alongside the archive total.
+
+Each run can make up to 36 searches, six detail calls, and eight transcript calls. The client uses Monid's free TikTok endpoints with a zero-dollar cap and backs off on shared workspace limits. The hosted runner uses a short-lived GitHub identity to access the Monid key held in the Site's private runtime configuration. The public page reads the saved [library data](docs/formats.json).
+
+The schedule runs at 05:17 UTC. Successful runs update the library in GitHub and the public Site serves that update from the existing URL.
 
 ## Run locally
 
-Requires Python 3.11 or later.
-
-1. Create an environment with `python -m venv .venv` and activate it.
-2. Install dependencies with `pip install -r requirements.txt`.
-3. Run `python -m format_watch serve --prompt-key` and enter a Monid API key when prompted. Open `http://127.0.0.1:3000`.
-4. Run `python -m format_watch serve` to open the sample feed. For a service process, supply `MONID_API_KEY` through its environment.
-
-The first live collection starts with the server and runs every six hours. An initial collection records a baseline, so the live tab shows progress while additional measurements accumulate. The sample tab uses illustrative scores and links to TikTok searches.
-
-## Configuration
-
-| Environment variable | Purpose |
-| --- | --- |
-| `MONID_API_KEY` | Server-side key for the scheduled collector. |
-| `FORMAT_NICHE` | Feed label. Defaults to Creator tips. |
-| `FORMAT_QUERIES` | Up to six queries separated by `|`. Defaults to creator tips, filming, and editing searches. |
-| `FORMAT_DB` | SQLite database path. Defaults to `data/format-watch.sqlite3`. |
-
-For a one-off collection, run `python -m format_watch refresh --prompt-key`. This uses the same database lease and request budget as the scheduler. Keep the SQLite database on persistent storage when running the service across restarts.
-
-## Feed and ranking
-
-`GET /api/feed` returns the cached feed and collection state. Pass `mode=live` for current measurements or `mode=sample` for the sample cards. The default serves live rankings when they are available. `GET /healthz` checks the HTTP service.
-
-Five initial format rules match captions and, when available, the opening transcript. A video needs two view measurements at least three hours apart. Rankings use median views gained per hour across distinct creators, creator adoption over the most recent three days, and shares per view where available. View growth is compared with similarly aged videos when the sample is large enough. A format needs comparable measurements from at least three creators to appear.
-
-The collector uses Monid's free TikTok search, video detail, and transcript routes with a zero-dollar run limit. It reserves up to 24 searches, 40 detail requests, and 10 transcript requests per UTC day. Monid applies its free-tier limits across tools in the same workspace. The collector can classify captions while transcript requests are unavailable.
-
-## Public format finder
-
-[Open the public Format Watch site](https://format-watch.cosmokappa.chatgpt.site)
-
-The static site in [docs](docs) publishes the December 2–9, 2026 discovery study. It links to the original clips behind eight storytelling patterns from indie builders. The study reviewed 70 posts from 68 creators. Its counts represent recurrence within that sample.
-
-Serve the static site locally with:
+Serve the saved public library with Python 3.11 or later.
 
 ```sh
 python -m http.server 3000 --directory docs
 ```
 
-The collector described above uses a server-side Monid key. The public study uses its own static data file, so a browser can load it directly.
+For a live discovery run on x86-64 Linux, use Python 3.12. The setup downloads about 2.5 GB of model weights and a CPU inference binary.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-discovery.txt
+bash scripts/fetch-models.sh
+python -m format_watch.library --prompt-key
+```
+
+The prompt hides the key as you type. For your own server process, supply the key in the process environment as `MONID_API_KEY`. Local model files and SQLite quota state live under the ignored `data/` directory.
+
+## Earlier MVP
+
+The original FastAPI MVP is also available locally. Install `requirements.txt` and run `python -m format_watch serve` for its sample cards, or add `--prompt-key` to run its rule-based creator-tips collector. The public library uses the discovery pipeline above.

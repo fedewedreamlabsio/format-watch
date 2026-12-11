@@ -29,15 +29,15 @@
   <main class="page">
     <section class="hero" aria-labelledby="headline">
       <div>
-        <p class="period">Indie builders · Dec 2–9, 2026</p>
+        <p class="period" id="period">Indie builders</p>
         <h1 id="headline">Find your next<br><em>TikTok format.</em></h1>
         <p class="lede">See how builders turn launches, product demos, and growing pains into posts. Every format links to the clips behind it.</p>
         <a class="primary" href="#formats">Explore the formats</a>
       </div>
-      <dl class="study-metrics" aria-label="Study coverage">
-        <div><dt>Posts reviewed</dt><dd>70</dd></div>
-        <div><dt>Distinct creators</dt><dd>68</dd></div>
-        <div><dt>Recurring formats</dt><dd>8</dd></div>
+      <dl class="study-metrics" aria-label="Library coverage">
+        <div><dt>Relevant posts</dt><dd id="post-count">—</dd></div>
+        <div><dt>Distinct creators</dt><dd id="creator-count">—</dd></div>
+        <div><dt>Library formats</dt><dd id="format-count">—</dd></div>
       </dl>
     </section>
 
@@ -45,7 +45,7 @@
       <div class="feed-header">
         <div>
           <h2 id="format-title">Discovered formats</h2>
-          <p>Creator counts from the seven-day study.</p>
+          <p id="coverage">See how many distinct creators used each format.</p>
         </div>
         <label class="search">
           <span class="search-icon" aria-hidden="true"></span>
@@ -60,10 +60,10 @@
 
     <section id="method" class="method" aria-labelledby="method-title">
       <h2 id="method-title">How we found them</h2>
-      <p>We reviewed 70 TikToks about building and launching software, along with eight available transcripts. A format qualified when the same storytelling sequence appeared across at least three creators.</p>
-      <p>53 clips supported the eight formats on this page. One clip can support more than one format. Each clip’s label shows which evidence informed the match.</p>
+      <p>Each scan searches 12 indie-builder phrases and checks posts from the previous seven days. It groups captions and available spoken transcripts by the order of the storytelling beats.</p>
+      <p>A format qualifies when at least three distinct creators use the same sequence. Each example links to the original clip and identifies its evidence. The library keeps examples from earlier scans and the original December study.</p>
       <details id="other-clips" hidden>
-        <summary>See the other 17 posts in the study</summary>
+        <summary>See the other clips from the December study</summary>
         <ul class="clips" id="outside-list"></ul>
       </details>
     </section>

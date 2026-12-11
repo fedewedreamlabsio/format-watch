@@ -24,6 +24,10 @@ function sourceUrl(value) {
   return null;
 }
 
+function displayDate(value) {
+  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(value));
+}
+
 function clipList(clips) {
   return clips.flatMap((clip) => {
     const url = sourceUrl(clip.url);
@@ -35,7 +39,13 @@ function clipList(clips) {
     link.rel = "noopener noreferrer";
     const byline = element("div", "clip-byline");
     byline.append(element("strong", "", "@" + clip.creator), element("span", "evidence", clip.evidence));
-    link.append(byline, element("p", "", clip.note));
+    link.append(byline);
+    if (clip.note) link.append(element("p", "", clip.note));
+    for (const quote of clip.quotes || []) {
+      const line = element("p", "clip-quote");
+      line.append(element("q", "", quote));
+      link.append(line);
+    }
     item.append(link);
     return [item];
   });
@@ -46,7 +56,11 @@ function card(format) {
   const heading = element("h3", "", format.title);
   const meta = element("p", "counts");
   meta.append(element("strong", "", format.creators + " creators"), element("span", "", format.clipCount + " clips"));
-  const summary = element("p", "description", format.description);
+  const summary = element("p", "description", format.description || (
+    format.recentCreators
+      ? format.recentCreators + (format.recentCreators === 1 ? " creator" : " creators") + " in the latest seven-day scan"
+      : "Last seen " + displayDate(format.lastSeen)
+  ));
   const examples = element("ul", "clips");
   examples.append(...clipList(format.clips.slice(0, 2)));
   article.append(meta, heading, summary, examples);
@@ -63,7 +77,7 @@ function card(format) {
 function render() {
   const text = query.value.trim().toLocaleLowerCase();
   const matches = formats.filter((format) => [
-    format.title, format.description, ...format.clips.map((clip) => clip.creator + " " + clip.note),
+    format.title, format.description, ...format.clips.map((clip) => [clip.creator, clip.note, ...(clip.quotes || [])].join(" ")),
   ].join(" ").toLocaleLowerCase().includes(text));
   statusLine.textContent = matches.length
     ? matches.length + (matches.length === 1 ? " format" : " formats")
@@ -74,15 +88,25 @@ function render() {
 async function start() {
   try {
     const response = await fetch("./formats.json");
-    if (!response.ok) throw new Error("Study unavailable");
+    if (!response.ok) throw new Error("Library unavailable");
     const study = await response.json();
+    const latest = study.latestRun;
     formats = study.formats;
+    document.querySelector("#period").textContent = latest
+      ? "Indie builders · Updated " + displayDate(latest.updatedAt)
+      : "Indie builders · " + study.period;
+    document.querySelector("#post-count").textContent = latest?.relevantPosts ?? study.reviewedPosts;
+    document.querySelector("#creator-count").textContent = latest?.relevantCreators ?? study.reviewedCreators;
+    document.querySelector("#format-count").textContent = formats.length;
+    document.querySelector("#coverage").textContent = latest
+      ? latest.keywords + " of 12 keywords covered · " + latest.analyzedPosts + " posts analyzed in the latest scan"
+      : "Creator counts and clips from the original seven-day study.";
     render();
     query.addEventListener("input", render);
     document.querySelector("#outside-list").append(...clipList(study.outside));
     document.querySelector("#other-clips").hidden = false;
   } catch {
-    statusLine.textContent = "The format study couldn’t load. Try refreshing the page.";
+    statusLine.textContent = "The format library couldn’t load. Try refreshing the page.";
   }
 }
 
