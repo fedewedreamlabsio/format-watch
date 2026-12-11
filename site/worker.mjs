@@ -22,7 +22,7 @@ function jsonPart(part) {
   return JSON.parse(new TextDecoder().decode(decode(part)));
 }
 
-export async function allowedWorkflow(authorization, fetchKeys = (url, options) => fetch(url, options), now = Date.now() / 1000, onReject = () => {}) {
+export async function allowedWorkflow(authorization, fetchKeys = (url, options) => fetch(url, options), now = Date.now() / 1000, onReject = () => {}, fallbackKeys = []) {
   const match = /^Bearer ([\w-]{1,2048})\.([\w-]{1,8192})\.([\w-]{1,2048})$/.exec(authorization || "");
   function reject(reason) {
     onReject(reason);
@@ -46,10 +46,16 @@ export async function allowedWorkflow(authorization, fetchKeys = (url, options) 
     ) return reject("identity claims rejected");
     if (!keys || now >= keysExpire) {
       stage = "fetch GitHub verification keys";
-      const response = await fetchKeys(OIDC_ISSUER + "/.well-known/jwks", { redirect: "error" });
-      if (!response.ok) return reject("GitHub verification keys returned HTTP " + response.status);
-      const current = (await response.json()).keys;
-      if (!Array.isArray(current)) return reject("GitHub verification keys were invalid");
+      let current;
+      try {
+        const response = await fetchKeys(OIDC_ISSUER + "/.well-known/jwks", { redirect: "manual" });
+        if (response.ok) current = (await response.json()).keys;
+        else onReject("GitHub verification keys returned HTTP " + response.status);
+      } catch (error) {
+        onReject("GitHub verification key request failed: " + String(error.message).slice(0, 100));
+      }
+      if (!Array.isArray(current)) current = fallbackKeys;
+      if (!current.length) return reject("GitHub verification keys unavailable");
       keys = current;
       keysExpire = now + 300;
     }
@@ -88,10 +94,10 @@ function freeInput(value) {
   }
 }
 
-async function monidRequest(request, path, env) {
+async function monidRequest(request, path, env, fallbackKeys) {
   const identity = request.headers.get("X-Format-Watch-Identity");
   const reportFailure = identity ? (reason) => console.warn("Refresh identity: " + reason) : undefined;
-  if (!await allowedWorkflow(identity, undefined, undefined, reportFailure)) return status(401, "Workflow authorization required");
+  if (!await allowedWorkflow(identity, undefined, undefined, reportFailure, fallbackKeys)) return status(401, "Workflow authorization required");
   if (!env.MONID_API_KEY) return status(503, "Collection credential unavailable");
   const headers = { "Accept": "application/json", "Authorization": "Bearer " + env.MONID_API_KEY };
   let body;
@@ -113,7 +119,7 @@ async function monidRequest(request, path, env) {
     return status(400, "Invalid request");
   }
   try {
-    const upstream = await fetch(MONID + path, { method: request.method, headers, body, redirect: "error" });
+    const upstream = await fetch(MONID + path, { method: request.method, headers, body, redirect: "manual" });
     if (upstream.status !== 200 && upstream.status !== 202) {
       const retryAfter = upstream.headers.get("Retry-After");
       return status(upstream.status, "Upstream request unavailable", /^\d+$/.test(retryAfter || "") ? { "Retry-After": retryAfter } : {});
@@ -124,23 +130,24 @@ async function monidRequest(request, path, env) {
       providerResponse: { httpStatus: run.providerResponse?.httpStatus },
       output: run.output,
     }, { status: upstream.status, headers: { "Cache-Control": "no-store" } });
-  } catch {
+  } catch (error) {
+    console.warn("Monid upstream request failed: " + (error?.name || "request error"));
     return status(502, "Upstream request unavailable");
   }
 }
 
-export function createWorker(assets) {
+export function createWorker(assets, fallbackKeys = []) {
   return {
     async fetch(request, env) {
       const path = new URL(request.url).pathname;
-      if (path.startsWith("/api/monid/")) return monidRequest(request, path.slice("/api/monid".length), env);
+      if (path.startsWith("/api/monid/")) return monidRequest(request, path.slice("/api/monid".length), env, fallbackKeys);
       if (request.method !== "GET" && request.method !== "HEAD") return status(405, "Method unavailable");
 
       const asset = assets[path === "/" ? "/index.html" : path];
       if (!asset) return status(404, "Page unavailable");
       if (path === "/formats.json") {
         try {
-          const remote = await fetch(LIBRARY, { redirect: "error", signal: AbortSignal.timeout(5000) });
+          const remote = await fetch(LIBRARY, { redirect: "manual", signal: AbortSignal.timeout(5000) });
           if (remote.ok && remote.body) {
             return new Response(request.method === "HEAD" ? null : remote.body, {
               headers: { "Content-Type": asset.type, "Cache-Control": "public, max-age=120", "X-Content-Type-Options": "nosniff" },
@@ -155,7 +162,7 @@ export function createWorker(assets) {
         headers: {
           "Content-Type": asset.type,
           "Cache-Control": path.startsWith("/assets/") ? "public, max-age=300" : "no-cache",
-          "Content-Security-Policy": "default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+          "Content-Security-Policy": "default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'",
           "Referrer-Policy": "strict-origin-when-cross-origin",
           "X-Content-Type-Options": "nosniff",
         },

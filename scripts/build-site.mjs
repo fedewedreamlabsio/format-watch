@@ -19,5 +19,7 @@ for (const path of paths) {
   assets["/" + path] = { type, base64: (await readFile("docs/" + path)).toString("base64") };
 }
 const worker = await readFile("site/worker.mjs", "utf-8");
+const githubKeys = JSON.parse(await readFile("site/github-oidc-keys.json", "utf-8")).keys;
+if (!Array.isArray(githubKeys) || !githubKeys.length) throw new Error("GitHub public signing keys unavailable");
 await mkdir(resolve(output, "server"), { recursive: true });
-await writeFile(resolve(output, "server/index.js"), worker + "\nexport default createWorker(" + JSON.stringify(assets) + ");\n");
+await writeFile(resolve(output, "server/index.js"), worker + "\nexport default createWorker(" + JSON.stringify(assets) + ", " + JSON.stringify(githubKeys) + ");\n");

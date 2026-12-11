@@ -4,6 +4,7 @@ const grid = document.querySelector("#grid");
 const query = document.querySelector("#query");
 const statusLine = document.querySelector("#status");
 let formats = [];
+const publishedData = "https://raw.githubusercontent.com/fedewedreamlabsio/format-watch/main/docs/formats.json";
 
 function element(tag, className, value) {
   const node = document.createElement(tag);
@@ -87,7 +88,15 @@ function render() {
 
 async function start() {
   try {
-    const response = await fetch("./formats.json");
+    let response;
+    if (location.hostname === "format-watch.cosmokappa.chatgpt.site") {
+      try {
+        response = await fetch(publishedData, { signal: AbortSignal.timeout(6000) });
+      } catch {
+        // The published Site includes a recent local copy of the library.
+      }
+    }
+    if (!response?.ok) response = await fetch("./formats.json");
     if (!response.ok) throw new Error("Library unavailable");
     const study = await response.json();
     const latest = study.latestRun;

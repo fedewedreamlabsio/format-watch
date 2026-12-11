@@ -29,7 +29,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-discovery.txt
       - name: Check signed access to Monid
-        run: python -m format_watch.library --check-hosted-access
+        env:
+          MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+        run: |
+          if [ -z "$MONID_API_KEY" ]; then
+            python -m format_watch.library --check-hosted-access
+          fi
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: data/models
@@ -39,6 +44,8 @@ jobs:
           python -m pip install -r requirements-discovery.txt
           bash scripts/fetch-models.sh
       - name: Search and discover patterns
+        env:
+          MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
         run: python -m format_watch.library
       - name: Publish the updated library
         run: |
