@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from format_watch.annotate import validated_beats
+from format_watch.annotate import evidence_lines, validated_beats
 from format_watch.config import DAY
 from format_watch.discovery import merge_library, patterns
 from format_watch.library import QUERIES, SORTS, refresh, search_posts, write_json
@@ -38,11 +38,14 @@ def post(video_id, creator, actions=("draw a diagram", "explain the connection")
         "url": f"https://www.tiktok.com/@{creator}/video/{video_id}",
         "posted_at": stamp,
         "evidence": "Caption",
-        "beats": [(action, f"source for {action}") for action in actions],
+        "beats": [(action, f"{creator}'s source for {action}") for action in actions],
     }
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_short_source_clauses_are_preserved(self):
+        self.assertEqual(evidence_lines("Launch Sunday. Check profile."), ["Launch Sunday.", "Check profile."])
+
     def test_orders_beats_and_uses_actual_source_lines(self):
         data = {"beats": [
             {"line": 2, "action": "Draw a diagram"},
@@ -79,6 +82,15 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(result[0]["creators"], 4)
         self.assertEqual(result[0]["clipCount"], 4)
         self.assertEqual(result[0]["recentCreators"], 1)
+
+    def test_reposted_caption_does_not_create_a_third_creator(self):
+        first = post(10123456, "ada")
+        copied = post(10123457, "bea")
+        third = post(10123458, "cal")
+        first["caption"] = "I drew a diagram this morning to show how all the different parts connect together."
+        copied["caption"] = "I drew a diagram this morning to show how all the different parts connect together! #tiktok"
+        third["caption"] = "I like drawing structures at night to make my project easier for new people to follow."
+        self.assertEqual(patterns([first, copied, third], Models()), [])
 
     def test_search_deduplicates_and_filters_to_rolling_week(self):
         class Client:

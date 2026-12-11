@@ -67,7 +67,7 @@ def clean_source(text: str) -> str:
 def evidence_lines(text: str) -> list[str]:
     lines = [
         line for part in SEPARATORS.split(clean_source(text))
-        if len((line := " ".join(part.split()))) >= 14 and len(line.split()) >= 3
+        if len((line := " ".join(part.split()))) >= 9 and len(line.split()) >= 2
     ]
     return lines if len(lines) <= 12 else lines[:8] + lines[-4:]
 

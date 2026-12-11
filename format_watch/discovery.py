@@ -1,9 +1,11 @@
 """Find recurring ordered patterns and extend the published library."""
 
 import hashlib
+import re
 from datetime import datetime, timezone
 from itertools import combinations
 
+from .annotate import clean_source
 from .config import DAY
 from .monid import VIDEO_PATH, parse_time
 
@@ -17,6 +19,25 @@ MAX_PATTERN_REVIEWS = 18
 
 def iso(stamp: int) -> str:
     return datetime.fromtimestamp(stamp, timezone.utc).isoformat()
+
+
+def content_fingerprint(text: str) -> str | None:
+    words = re.findall(r"[^\W_]+", clean_source(text).casefold())
+    if len(words) < 10:
+        return None
+    return hashlib.sha256(" ".join(words).encode()).hexdigest()
+
+
+def distinct_content(posts: list[dict]) -> list[dict]:
+    originals, seen = [], set()
+    for post in sorted(posts, key=lambda item: (item["posted_at"], item["id"])):
+        fingerprint = content_fingerprint(post.get("caption", ""))
+        if fingerprint and fingerprint in seen:
+            continue
+        if fingerprint:
+            seen.add(fingerprint)
+        originals.append(post)
+    return originals
 
 
 def pattern_score(
@@ -39,6 +60,7 @@ def beat_similarities(phrases: list[str], models) -> dict:
 
 def patterns(posts: list[dict], models) -> list[dict]:
     """Find ordered beat pairs repeated by three or more independent creators."""
+    posts = distinct_content(posts)
     pairs_by_post = [list(combinations(post["beats"], 2)) for post in posts]
     similarities = beat_similarities([label for post in posts for label, _ in post["beats"]], models)
     seeds = dict.fromkeys((a, b) for pairs in pairs_by_post for (a, _), (b, _) in pairs)
@@ -85,7 +107,11 @@ def patterns(posts: list[dict], models) -> list[dict]:
             "postedAt": iso(post["posted_at"]),
             "evidence": post["evidence"],
             "quotes": [quote_a[:160], quote_b[:160]],
+            "sourceFingerprint": content_fingerprint(post.get("caption", "")),
         } for post, ((_, quote_a), (_, quote_b)) in supported]
+        clips = independent_clips(clips)
+        if len({clip["creator"] for clip in clips}) < CREATOR_MINIMUM:
+            continue
         beat_a, beat_b = beats
         found.append({
             "id": hashlib.sha256(f"{beat_a}\n{beat_b}".encode()).hexdigest()[:16],
@@ -98,6 +124,22 @@ def patterns(posts: list[dict], models) -> list[dict]:
 
 def clip_id(clip: dict) -> str:
     return VIDEO_PATH.fullmatch(clip["url"].split("https://www.tiktok.com", 1)[-1])[2]
+
+
+def independent_clips(clips: list[dict]) -> list[dict]:
+    unique_clips, ids, seen = [], set(), set()
+    for clip in sorted(clips, key=lambda item: (item["postedAt"], clip_id(item))):
+        identity = clip_id(clip)
+        fingerprints = {
+            clip.get("sourceFingerprint"),
+            content_fingerprint(" ".join(clip.get("quotes", []))),
+        } - {None}
+        if identity in ids or fingerprints & seen:
+            continue
+        ids.add(identity)
+        seen.update(fingerprints)
+        unique_clips.append(clip)
+    return unique_clips
 
 
 def merge_library(
@@ -123,15 +165,21 @@ def merge_library(
                 combined[key] = clip
         existing["clips"] = list(combined.values())
 
+    qualifying = []
     for entry in saved:
-        clips = entry["clips"]
+        clips = independent_clips(entry["clips"])
+        creators = len({clip["creator"] for clip in clips})
+        if creators < CREATOR_MINIMUM:
+            continue
         clips.sort(key=lambda clip: (clip["postedAt"], clip_id(clip)), reverse=True)
         recent = [clip for clip in clips if now - 7 * DAY <= (parse_time(clip["postedAt"]) or 0) <= now]
-        entry["creators"] = len({clip["creator"] for clip in clips})
+        entry["clips"] = clips
+        entry["creators"] = creators
         entry["clipCount"] = len(clips)
         entry["recentCreators"] = len({clip["creator"] for clip in recent})
         entry["recentClips"] = len(recent)
         entry["lastSeen"] = clips[0]["postedAt"]
+        qualifying.append(entry)
 
-    saved.sort(key=lambda x: (x["recentCreators"], x["lastSeen"], x["creators"]), reverse=True)
-    return saved + study
+    qualifying.sort(key=lambda x: (x["recentCreators"], x["lastSeen"], x["creators"]), reverse=True)
+    return qualifying + study

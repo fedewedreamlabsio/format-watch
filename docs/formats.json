@@ -8,196 +8,158 @@
   "transcripts": 8,
   "formats": [
     {
-      "id": "0de2192659c70e46",
-      "title": "Reveal a journey of creation, then invite action through a clear call",
-      "beats": [
-        "reveal a journey of creation",
-        "invite action through a clear call"
-      ],
-      "clips": [
-        {
-          "url": "https://www.tiktok.com/@lockinwithlav/video/7717431606813756680",
-          "creator": "lockinwithlav",
-          "postedAt": "2026-12-09T22:16:17+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "From the initial idea to the design",
-            "Download the app"
-          ]
-        },
-        {
-          "url": "https://www.tiktok.com/@theandyapp_/video/7717268125636365581",
-          "creator": "theandyapp_",
-          "postedAt": "2026-12-09T11:41:39+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "Building The Andy App taught me some of the most valuable lessons of my entrepreneurial journey.",
-            "Download The Andy App today."
-          ]
-        },
-        {
-          "url": "https://www.tiktok.com/@themichaelreeves/video/7717268113267395870",
-          "creator": "themichaelreeves",
-          "postedAt": "2026-12-09T11:41:39+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "Building The Andy App taught me some of the most valuable lessons of my entrepreneurial journey.",
-            "Download The Andy App today."
-          ]
-        },
-        {
-          "url": "https://www.tiktok.com/@marcinteodoru/video/7716740774297111838",
-          "creator": "marcinteodoru",
-          "postedAt": "2026-12-08T01:35:34+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "📲Cutcam Ai launch Sunday.",
-            "Create more content in less time and get your product in front of the world."
-          ]
-        }
-      ],
-      "creators": 4,
-      "clipCount": 4,
-      "recentCreators": 4,
-      "recentClips": 4,
-      "lastSeen": "2026-12-09T22:16:17+00:00"
-    },
-    {
-      "id": "4b2d5081fd92e51f",
-      "title": "Persist through repeated effort, then invite action with a clear call",
-      "beats": [
-        "persist through repeated effort",
-        "invite action with a clear call"
-      ],
-      "clips": [
-        {
-          "url": "https://www.tiktok.com/@lockinwithlav/video/7717431606813756680",
-          "creator": "lockinwithlav",
-          "postedAt": "2026-12-09T22:16:17+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "stay consistent and hold yourself accountable.",
-            "Download the app"
-          ]
-        },
-        {
-          "url": "https://www.tiktok.com/@theandyapp_/video/7717268125636365581",
-          "creator": "theandyapp_",
-          "postedAt": "2026-12-09T11:41:39+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "After eight months and 17 attempts",
-            "Download The Andy App today."
-          ]
-        },
-        {
-          "url": "https://www.tiktok.com/@themichaelreeves/video/7717268113267395870",
-          "creator": "themichaelreeves",
-          "postedAt": "2026-12-09T11:41:39+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "After eight months and 17 attempts",
-            "Download The Andy App today."
-          ]
-        }
-      ],
-      "creators": 3,
-      "clipCount": 3,
-      "recentCreators": 3,
-      "recentClips": 3,
-      "lastSeen": "2026-12-09T22:16:17+00:00"
-    },
-    {
       "title": "Reveal the app and tell people where to get it",
       "description": "Introduce the release, give people a reason to care, and tell them when or where they can try it.",
-      "creators": 13,
-      "clipCount": 14,
+      "creators": 15,
+      "clipCount": 16,
       "clips": [
         {
-          "creator": "pwrpunx01",
-          "url": "https://www.tiktok.com/@pwrpunx01/video/7716617765800430878",
-          "note": "The spoken opening describes an Instagram-style museum art app, explains onboarding and saves, then invites viewers to try it.",
-          "evidence": "Transcript and caption"
+          "url": "https://www.tiktok.com/@lockinwithlav/video/7717431606813756680",
+          "creator": "lockinwithlav",
+          "postedAt": "2026-12-09T22:16:17+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "We're live. Meet Lock In With Lav",
+            "Download the app"
+          ],
+          "sourceFingerprint": "2da9a3fb502b2f5ff6f31eb984c0b06cc2123effdcc8b29744a612695707c3e2"
         },
         {
-          "creator": "quillandsteel",
-          "url": "https://www.tiktok.com/@quillandsteel/video/7717138716791196936",
-          "note": "Introduces a worldbuilding app for fantasy writers, lists features, and closes with the trial terms.",
-          "evidence": "Caption"
-        },
-        {
-          "creator": "project_1815",
-          "url": "https://www.tiktok.com/@project_1815/video/7715271095640804621",
-          "note": "Leads with the large-scale multiplayer gameplay and announces the Steam wishlist and demo.",
-          "evidence": "Caption"
-        },
-        {
-          "creator": "dominiccapaci",
-          "url": "https://www.tiktok.com/@dominiccapaci/video/7715553369980538125",
-          "note": "A bold editor comparison leads into why the creator built it for his girlfriend and where it is live.",
-          "evidence": "Caption"
-        },
-        {
-          "creator": "marcinteodoru",
-          "url": "https://www.tiktok.com/@marcinteodoru/video/7717020021997849887",
-          "note": "Announces the presale and invites viewers to follow the build and marketing journey.",
-          "evidence": "Caption"
-        },
-        {
-          "creator": "marcinteodoru",
-          "url": "https://www.tiktok.com/@marcinteodoru/video/7716740774297111838",
-          "note": "Gives the launch date, explains the distribution problem, and presents the app's value.",
-          "evidence": "Caption"
-        },
-        {
-          "creator": "webgune.cloud",
-          "url": "https://www.tiktok.com/@webgune.cloud/video/7714960856601087265",
-          "note": "Starts with a project stuck on localhost, then names Webgune and its opening date.",
-          "evidence": "Caption"
-        },
-        {
-          "creator": "dr_quackmd",
-          "url": "https://www.tiktok.com/@dr_quackmd/video/7716081665704987917",
-          "note": "Introduces a yodel melody maker among the creator's side projects and points to the live site.",
-          "evidence": "Caption"
+          "url": "https://www.tiktok.com/@themichaelreeves/video/7717268113267395870",
+          "creator": "themichaelreeves",
+          "postedAt": "2026-12-09T11:41:39+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "Building The Andy App taught me some of the most valuable lessons of my entrepreneurial journey.",
+            "Download The Andy App today."
+          ],
+          "sourceFingerprint": "db4c0bf150f1f5def5d86f0982f6f17ea27f9dc67bda4a450ebe05b7ebcdc15c"
         },
         {
           "creator": "__diditee__",
           "url": "https://www.tiktok.com/@__diditee__/video/7717184745762819336",
           "note": "Reveals the creator's new app through a story about showing it to an Apple executive and points to the app link.",
-          "evidence": "Caption"
+          "evidence": "Caption",
+          "postedAt": "2026-12-09T06:18:19+00:00",
+          "sourceFingerprint": "8dd4c048d03cb9d5cdf3177bb45a1c5ea98978c362ea55f4dd8ac58f4ed946f3"
         },
         {
-          "creator": "zerotoeuro",
-          "url": "https://www.tiktok.com/@zerotoeuro/video/7715150375413697812",
-          "note": "Introduces a shared Advent calendar, explains how friends fill it, and points to the newly launched tool.",
-          "evidence": "Caption"
-        },
-        {
-          "creator": "bronsbuilds",
-          "url": "https://www.tiktok.com/@bronsbuilds/video/7715132921232837889",
-          "note": "Introduces Agnes and the work it handles, then says the tool is ready to share.",
-          "evidence": "Caption"
+          "creator": "quillandsteel",
+          "url": "https://www.tiktok.com/@quillandsteel/video/7717138716791196936",
+          "note": "Introduces a worldbuilding app for fantasy writers, lists features, and closes with the trial terms.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-09T03:19:45+00:00",
+          "sourceFingerprint": "651f95b8c4e1df7d8b181e592ea7de6e17136dc4c6f38f89fa681a6f250c1c74"
         },
         {
           "creator": "realechostudio",
           "url": "https://www.tiktok.com/@realechostudio/video/7717117488974073127",
           "note": "Introduces a playable Christmas side game and explains how it fits alongside the main project.",
-          "evidence": "Caption"
+          "evidence": "Caption",
+          "postedAt": "2026-12-09T01:58:15+00:00",
+          "sourceFingerprint": "1d4aefd0654a2984dae0f432aaa1551c85c080d005d75954c7d7ae61870a765d"
+        },
+        {
+          "creator": "marcinteodoru",
+          "url": "https://www.tiktok.com/@marcinteodoru/video/7717020021997849887",
+          "note": "Announces the presale and invites viewers to follow the build and marketing journey.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-08T19:39:27+00:00",
+          "sourceFingerprint": "123d8b5d17c72fbc7bc92e3b512357423f08b1012644cb1109e75308a97659cd"
+        },
+        {
+          "creator": "marcinteodoru",
+          "url": "https://www.tiktok.com/@marcinteodoru/video/7716740774297111838",
+          "note": "Gives the launch date, explains the distribution problem, and presents the app's value.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-08T01:35:34+00:00",
+          "sourceFingerprint": "0ce9d068c166c576383a1d68299fcd904122101ac18dc1d78f4a72b7e4d67c83",
+          "quotes": [
+            "📲Cutcam Ai launch Sunday.",
+            "🤘Check profile."
+          ]
+        },
+        {
+          "creator": "pwrpunx01",
+          "url": "https://www.tiktok.com/@pwrpunx01/video/7716617765800430878",
+          "note": "The spoken opening describes an Instagram-style museum art app, explains onboarding and saves, then invites viewers to try it.",
+          "evidence": "Transcript and caption",
+          "postedAt": "2026-12-07T17:38:29+00:00",
+          "sourceFingerprint": "95afb7d91e8863187d962c889366182ea5be9a10e4b98d2066988d0afcb1b4ae"
         },
         {
           "creator": "appmomma",
           "url": "https://www.tiktok.com/@appmomma/video/7716272892484275469",
           "note": "Too many live apps create the need for one app that organizes the rest.",
-          "evidence": "Caption"
+          "evidence": "Caption",
+          "postedAt": "2026-12-06T19:20:01+00:00",
+          "sourceFingerprint": "e6b6f3f014b07c1efeeadf8511fc516a237fc94f0cd9caae93ac764b04a412ef"
+        },
+        {
+          "creator": "dr_quackmd",
+          "url": "https://www.tiktok.com/@dr_quackmd/video/7716081665704987917",
+          "note": "Introduces a yodel melody maker among the creator's side projects and points to the live site.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-06T06:58:19+00:00",
+          "sourceFingerprint": "9f48ab6a58f381b82f5e4d949def161500a426f3c05a97ec5a68e5d86779aaf4"
+        },
+        {
+          "creator": "dominiccapaci",
+          "url": "https://www.tiktok.com/@dominiccapaci/video/7715553369980538125",
+          "note": "A bold editor comparison leads into why the creator built it for his girlfriend and where it is live.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-04T20:48:41+00:00",
+          "sourceFingerprint": "7fb6e200dd405593fb4c53dfcdaf4060a032a04d01a23b4bf136c89df6791dbd"
+        },
+        {
+          "creator": "project_1815",
+          "url": "https://www.tiktok.com/@project_1815/video/7715271095640804621",
+          "note": "Leads with the large-scale multiplayer gameplay and announces the Steam wishlist and demo.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-04T02:32:26+00:00",
+          "sourceFingerprint": "c9a52fd0b9028eb1d52c4b161c018c8f838214bb1873dc3ae960a36809a5c9c1"
+        },
+        {
+          "creator": "zerotoeuro",
+          "url": "https://www.tiktok.com/@zerotoeuro/video/7715150375413697812",
+          "note": "Introduces a shared Advent calendar, explains how friends fill it, and points to the newly launched tool.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-03T18:43:54+00:00",
+          "sourceFingerprint": "1d1d92a43fa978e3e51f39f948ff6ef6fb570b4e7cbe2db5ae38a13bfe9b180c"
+        },
+        {
+          "creator": "bronsbuilds",
+          "url": "https://www.tiktok.com/@bronsbuilds/video/7715132921232837889",
+          "note": "Introduces Agnes and the work it handles, then says the tool is ready to share.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-03T17:36:10+00:00",
+          "sourceFingerprint": "dc72b7d7772a8b577dd446cc8815fefb074d515646706478d70e5d7d59403900"
+        },
+        {
+          "creator": "webgune.cloud",
+          "url": "https://www.tiktok.com/@webgune.cloud/video/7714960856601087265",
+          "note": "Starts with a project stuck on localhost, then names Webgune and its opening date.",
+          "evidence": "Caption",
+          "postedAt": "2026-12-03T06:28:28+00:00",
+          "sourceFingerprint": "65d90d996a6a2db9bb412076449d70c3e8767c4672e0f8e44cedec538fa69080"
         },
         {
           "creator": "doublard_digital",
           "url": "https://www.tiktok.com/@doublard_digital/video/7714857920789351688",
           "note": "Shares a Friday launch plan for an app that consolidates five tools, then asks what people want it to do.",
-          "evidence": "Caption"
+          "evidence": "Caption",
+          "postedAt": "2026-12-02T23:49:17+00:00",
+          "sourceFingerprint": "0fd52655e26173dc1e33f640f72f819bd8b26c0bdc82749fcadb7360c0505cef"
         }
-      ]
+      ],
+      "beats": [
+        "introduce the app",
+        "tell viewers how to find it"
+      ],
+      "id": "592969308cb87166",
+      "recentCreators": 10,
+      "recentClips": 11,
+      "lastSeen": "2026-12-09T22:16:17+00:00"
     },
     {
       "title": "Show a problem, then demo the fix",
@@ -634,6 +596,6 @@
     "relevantPosts": 35,
     "relevantCreators": 35,
     "transcripts": 3,
-    "patterns": 2
+    "patterns": 1
   }
 }

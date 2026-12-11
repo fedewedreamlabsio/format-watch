@@ -19,7 +19,7 @@ from urllib.request import Request, build_opener
 
 from .annotate import LocalModels, SENSITIVE, evidence_lines
 from .config import DAY, ROOT
-from .discovery import iso, merge_library, patterns
+from .discovery import distinct_content, iso, merge_library, patterns
 from .monid import MonidClient, MonidError, NoRedirect, QuotaUnavailable, normalize_video
 from .store import Store
 
@@ -160,7 +160,7 @@ def search_posts(client, now: int) -> tuple[list[dict], int, int]:
 
 def prioritized(posts: list[dict]) -> list[dict]:
     candidates = [
-        post for post in posts
+        post for post in distinct_content(posts)
         if SOFTWARE.search(post["caption"])
         or (not post["caption"] and len(post["queries"]) >= 2)
     ]

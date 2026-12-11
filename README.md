@@ -6,7 +6,7 @@ Format Watch finds repeatable storytelling sequences in TikToks by indie softwar
 
 ## Automatic discovery
 
-A daily GitHub Actions run searches the same 12 phrases used in the pilot. It checks the newest, most liked, and most relevant results for each phrase, filters to the previous seven days, and deduplicates by TikTok video ID. The [search queries](format_watch/library.py) cover building, launching, and finding customers for a software product.
+A daily GitHub Actions run searches the same 12 phrases used in the pilot. It checks the newest, most liked, and most relevant results for each phrase and filters to the previous seven days. Each TikTok video ID is counted once, and copies with identical substantive captions contribute a single source to a format. The [search queries](format_watch/library.py) cover building, launching, and finding customers for a software product.
 
 Two open-weight models run on the GitHub runner. Qwen extracts ordered storytelling beats from a caption or available spoken transcript. MiniLM compares observed pairs in the same order. A group needs similar evidence from at least three distinct creators. Qwen checks the candidate group's source excerpts and describes the common sequence. The public cards show which source supports each clip and give the latest seven-day creator count alongside the archive total.
 
