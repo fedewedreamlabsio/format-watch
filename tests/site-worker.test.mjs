@@ -67,7 +67,7 @@ test("the authorized proxy is restricted to free TikTok inputs", async (t) => {
     input: { body: { query: "side project demo", sortBy: "date-posted", postedWithin: "this-week", limit: 20 } },
   };
   const send = (body) => worker.fetch(new Request(audience + "/v1/run", {
-    method: "POST", headers: { Authorization: auth }, body: JSON.stringify(body),
+    method: "POST", headers: { "X-Format-Watch-Identity": auth }, body: JSON.stringify(body),
   }), env);
   assert.equal((await send({ ...free, maxCost: 1 })).status, 400);
   assert.equal((await send({ ...free, endpoint: "/tiktok/search" })).status, 400);

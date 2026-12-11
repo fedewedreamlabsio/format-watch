@@ -1,17 +1,18 @@
 """Find recurring ordered patterns and extend the published library."""
 
 import hashlib
-import re
 from datetime import datetime, timezone
 from itertools import combinations
 
+from .annotate import action_label, evidence_lines
 from .config import DAY
 from .monid import VIDEO_PATH, parse_time
 
 CREATOR_MINIMUM = 3
-BEAT_SIMILARITY = 0.63
-PAIR_SIMILARITY = 0.72
-WORDS = re.compile(r"[a-z]+")
+BEAT_SIMILARITY = 0.48
+PAIR_SIMILARITY = 0.61
+NEIGHBORHOOD_SIZE = 8
+MAX_NEIGHBORHOODS = 18
 
 
 def iso(stamp: int) -> str:
@@ -24,66 +25,102 @@ def pattern_score(a: tuple[str, str], b: tuple[str, str], vectors: dict) -> floa
     return average if min(scores) >= BEAT_SIMILARITY and average >= PAIR_SIMILARITY else 0
 
 
-def patterns(posts: list[dict], models) -> list[dict]:
-    """Cluster ordered pairs of sourced beats with an all-pairs similarity threshold."""
-    entries = []
-    for post in posts:
-        beats = post["beats"]
-        for (first, quote_a), (second, quote_b) in combinations(beats, 2):
-            if set(WORDS.findall(first)) == set(WORDS.findall(second)):
-                continue
-            entries.append((post, (first, second), (quote_a, quote_b)))
-    vectors = models.embed([word for _, pair, _ in entries for word in pair])
-    scores = {}
-    edges = []
-    for left, right in combinations(range(len(entries)), 2):
-        if entries[left][0]["id"] == entries[right][0]["id"]:
+def evidence_neighborhoods(posts: list[dict], models):
+    """Retrieve similar sequences for comparison without prespecifying a format."""
+    phrases = [[action for action, _ in post["beats"]] for post in posts]
+    vectors = models.embed([action for group in phrases for action in group])
+    pairs = [list(combinations(group, 2)) for group in phrases]
+    distances = [[] for _ in posts]
+    for first, second in combinations(range(len(posts)), 2):
+        if posts[first]["creator"] == posts[second]["creator"]:
             continue
-        score = pattern_score(entries[left][1], entries[right][1], vectors)
-        if score:
-            scores[left, right] = score
-            edges.append((score, left, right))
-
-    groups = {i: {i} for i in range(len(entries))}
-    owner = list(groups)
-    for _, left, right in sorted(edges, reverse=True):
-        group_a, group_b = owner[left], owner[right]
-        if group_a == group_b:
-            continue
-        members_a, members_b = groups[group_a], groups[group_b]
-        if not all(tuple(sorted((a, b))) in scores for a in members_a for b in members_b):
-            continue
-        members_a.update(members_b)
-        for index in members_b:
-            owner[index] = group_a
-        del groups[group_b]
-
-    found = []
-    for members in groups.values():
-        members = sorted(members)
-        if len({entries[i][0]["creator"] for i in members}) < CREATOR_MINIMUM:
-            continue
-        representative = max(
-            members,
-            key=lambda i: sum(scores.get(tuple(sorted((i, j))), 0) for j in members if i != j),
+        scores = {
+            (a, b): float(vectors[a] @ vectors[b])
+            for a in phrases[first] for b in phrases[second]
+        }
+        similarity = max(
+            (scores[a, c] + scores[b, d]) / 2
+            for (a, b) in pairs[first] for (c, d) in pairs[second]
         )
-        beat_a, beat_b = entries[representative][1]
-        clips = []
-        for i in members:
-            post, _, quotes = entries[i]
-            clips.append({
-                "url": post["url"],
-                "creator": post["creator"],
-                "postedAt": iso(post["posted_at"]),
-                "evidence": post["evidence"],
-                "quotes": list(quotes),
-            })
-        found.append({
-            "id": hashlib.sha256(f"{beat_a}\n{beat_b}".encode()).hexdigest()[:16],
-            "title": f"{beat_a[0].upper() + beat_a[1:]}, then {beat_b}",
-            "beats": [beat_a, beat_b],
-            "clips": clips,
+        distances[first].append((similarity, second))
+        distances[second].append((similarity, first))
+
+    candidates = []
+    for anchor, nearby in enumerate(distances):
+        members = [anchor]
+        creators = {posts[anchor]["creator"]}
+        strengths = []
+        for similarity, index in sorted(nearby, reverse=True):
+            if posts[index]["creator"] in creators:
+                continue
+            members.append(index)
+            creators.add(posts[index]["creator"])
+            strengths.append(similarity)
+            if len(members) == NEIGHBORHOOD_SIZE:
+                break
+        if len(members) >= CREATOR_MINIMUM:
+            candidates.append((members, strengths[CREATOR_MINIMUM - 2]))
+
+    covered, tried = set(), []
+    while candidates and len(tried) < MAX_NEIGHBORHOODS:
+        choice = max(
+            range(len(candidates)),
+            key=lambda index: (len(set(candidates[index][0]) - covered), candidates[index][1]),
+        )
+        members, _ = candidates.pop(choice)
+        member_set = set(members)
+        if any(len(member_set & previous) >= min(len(member_set), len(previous)) - 1 for previous in tried):
+            continue
+        tried.append(member_set)
+        covered.update(member_set)
+        yield [posts[index] for index in members]
+
+
+def sourced_format(posts: list[dict], models) -> dict | None:
+    sources = []
+    for post in posts:
+        text = post.get("transcript") if post["evidence"] == "Spoken transcript" else post.get("caption")
+        lines = evidence_lines(text) if text else [quote for _, quote in post["beats"]]
+        sources.append(lines[:8])
+    proposal = models.shared_sequence(sources)
+    beats = [label for value in proposal.get("beats", []) if (label := action_label(value))]
+    if len(beats) != 2 or beats[0].casefold() == beats[1].casefold():
+        return None
+
+    clips, seen = [], set()
+    for match in proposal.get("matches", []):
+        if not isinstance(match, list) or len(match) != 3 or any(type(i) is not int for i in match):
+            continue
+        index, line_a, line_b = match
+        if not 1 <= index <= len(posts) or not 1 <= line_a < line_b <= len(sources[index - 1]):
+            continue
+        post, lines = posts[index - 1], sources[index - 1]
+        if post["id"] in seen:
+            continue
+        seen.add(post["id"])
+        clips.append({
+            "url": post["url"],
+            "creator": post["creator"],
+            "postedAt": iso(post["posted_at"]),
+            "evidence": post["evidence"],
+            "quotes": [lines[line_a - 1][:160], lines[line_b - 1][:160]],
         })
+    if len({clip["creator"] for clip in clips}) < CREATOR_MINIMUM:
+        return None
+    beat_a, beat_b = beats
+    return {
+        "id": hashlib.sha256(f"{beat_a}\n{beat_b}".encode()).hexdigest()[:16],
+        "title": f"{beat_a[0].upper() + beat_a[1:]}, then {beat_b}",
+        "beats": beats,
+        "clips": clips,
+    }
+
+
+def patterns(posts: list[dict], models) -> list[dict]:
+    found = []
+    for neighborhood in evidence_neighborhoods(posts, models):
+        if group := sourced_format(neighborhood, models):
+            found.append(group)
     return found
 
 

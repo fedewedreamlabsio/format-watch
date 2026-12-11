@@ -78,7 +78,7 @@ function freeInput(value) {
 }
 
 async function monidRequest(request, path, env) {
-  if (!await allowedWorkflow(request.headers.get("Authorization"))) return status(401, "Workflow authorization required");
+  if (!await allowedWorkflow(request.headers.get("X-Format-Watch-Identity"))) return status(401, "Workflow authorization required");
   if (!env.MONID_API_KEY) return status(503, "Collection credential unavailable");
   const headers = { "Accept": "application/json", "Authorization": "Bearer " + env.MONID_API_KEY };
   let body;

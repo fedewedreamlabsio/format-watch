@@ -267,7 +267,9 @@ def main():
         logger.error("A library refresh is already running")
         return 1
     try:
-        client = MonidClient(key, store) if key else MonidClient(actions_identity(), store, AUDIENCE)
+        client = MonidClient(key, store) if key else MonidClient(
+            actions_identity(), store, AUDIENCE, identity_header="X-Format-Watch-Identity",
+        )
         library = json.loads(args.library.read_text(encoding="utf-8"))
         with LocalModels(args.models) as models:
             updated = refresh(client, library, models, now)

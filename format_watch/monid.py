@@ -33,14 +33,18 @@ class QuotaUnavailable(Exception):
 
 
 class MonidClient:
-    def __init__(self, key: str | Callable[[], str], store: Store, base: str = BASE):
+    def __init__(
+        self, key: str | Callable[[], str], store: Store, base: str = BASE,
+        identity_header: str = "Authorization",
+    ):
         self.key = key
         self.store = store
         self.base = base
+        self.identity_header = identity_header
 
     def request(self, path: str, data: dict | None = None) -> tuple[int, dict]:
         key = self.key() if callable(self.key) else self.key
-        headers = {"Accept": "application/json", "Authorization": f"Bearer {key}"}
+        headers = {"Accept": "application/json", self.identity_header: f"Bearer {key}"}
         body = None
         if data is not None:
             headers.update({"Content-Type": "application/json", "Idempotency-Key": str(uuid4())})
