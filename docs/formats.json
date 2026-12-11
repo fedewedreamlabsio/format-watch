@@ -8,6 +8,106 @@
   "transcripts": 8,
   "formats": [
     {
+      "id": "0de2192659c70e46",
+      "title": "Reveal a journey of creation, then invite action through a clear call",
+      "beats": [
+        "reveal a journey of creation",
+        "invite action through a clear call"
+      ],
+      "clips": [
+        {
+          "url": "https://www.tiktok.com/@lockinwithlav/video/7717431606813756680",
+          "creator": "lockinwithlav",
+          "postedAt": "2026-12-09T22:16:17+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "From the initial idea to the design",
+            "Download the app"
+          ]
+        },
+        {
+          "url": "https://www.tiktok.com/@theandyapp_/video/7717268125636365581",
+          "creator": "theandyapp_",
+          "postedAt": "2026-12-09T11:41:39+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "Building The Andy App taught me some of the most valuable lessons of my entrepreneurial journey.",
+            "Download The Andy App today."
+          ]
+        },
+        {
+          "url": "https://www.tiktok.com/@themichaelreeves/video/7717268113267395870",
+          "creator": "themichaelreeves",
+          "postedAt": "2026-12-09T11:41:39+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "Building The Andy App taught me some of the most valuable lessons of my entrepreneurial journey.",
+            "Download The Andy App today."
+          ]
+        },
+        {
+          "url": "https://www.tiktok.com/@marcinteodoru/video/7716740774297111838",
+          "creator": "marcinteodoru",
+          "postedAt": "2026-12-08T01:35:34+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "📲Cutcam Ai launch Sunday.",
+            "Create more content in less time and get your product in front of the world."
+          ]
+        }
+      ],
+      "creators": 4,
+      "clipCount": 4,
+      "recentCreators": 4,
+      "recentClips": 4,
+      "lastSeen": "2026-12-09T22:16:17+00:00"
+    },
+    {
+      "id": "4b2d5081fd92e51f",
+      "title": "Persist through repeated effort, then invite action with a clear call",
+      "beats": [
+        "persist through repeated effort",
+        "invite action with a clear call"
+      ],
+      "clips": [
+        {
+          "url": "https://www.tiktok.com/@lockinwithlav/video/7717431606813756680",
+          "creator": "lockinwithlav",
+          "postedAt": "2026-12-09T22:16:17+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "stay consistent and hold yourself accountable.",
+            "Download the app"
+          ]
+        },
+        {
+          "url": "https://www.tiktok.com/@theandyapp_/video/7717268125636365581",
+          "creator": "theandyapp_",
+          "postedAt": "2026-12-09T11:41:39+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "After eight months and 17 attempts",
+            "Download The Andy App today."
+          ]
+        },
+        {
+          "url": "https://www.tiktok.com/@themichaelreeves/video/7717268113267395870",
+          "creator": "themichaelreeves",
+          "postedAt": "2026-12-09T11:41:39+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "After eight months and 17 attempts",
+            "Download The Andy App today."
+          ]
+        }
+      ],
+      "creators": 3,
+      "clipCount": 3,
+      "recentCreators": 3,
+      "recentClips": 3,
+      "lastSeen": "2026-12-09T22:16:17+00:00"
+    },
+    {
       "title": "Reveal the app and tell people where to get it",
       "description": "Introduce the release, give people a reason to care, and tell them when or where they can try it.",
       "creators": 13,
@@ -523,5 +623,17 @@
       "note": "Announces the pet-care app and tells the frustrating experience and family conversation that prompted it.",
       "evidence": "Caption"
     }
-  ]
+  ],
+  "latestRun": {
+    "updatedAt": "2026-12-11T09:35:31+00:00",
+    "windowStart": "2026-12-04T09:35:31+00:00",
+    "keywords": 12,
+    "searches": 36,
+    "uniquePosts": 507,
+    "analyzedPosts": 65,
+    "relevantPosts": 35,
+    "relevantCreators": 35,
+    "transcripts": 3,
+    "patterns": 2
+  }
 }
