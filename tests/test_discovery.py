@@ -37,6 +37,10 @@ class Models:
         beats, matches = max(across.items(), key=lambda entry: len(entry[1]))
         return {"beats": list(beats), "matches": ",".join(":".join(map(str, match)) for match in matches)}
 
+    def verified_clips(self, beats, sources):
+        proposal = self.shared_sequence(sources)
+        return proposal["matches"] if proposal["beats"] == beats else ""
+
 
 def post(video_id, creator, actions=("draw a diagram", "explain the connection"), stamp=NOW):
     return {

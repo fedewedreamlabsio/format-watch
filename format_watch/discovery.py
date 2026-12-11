@@ -89,7 +89,8 @@ def sourced_format(posts: list[dict], models) -> dict | None:
         return None
 
     clips, seen = [], set()
-    for candidate in proposal.get("matches", "").split(",")[:NEIGHBORHOOD_SIZE]:
+    verified = models.verified_clips(beats, sources)
+    for candidate in verified.split(",")[:NEIGHBORHOOD_SIZE]:
         match = re.fullmatch(r"\s*([0-9]{1,2})\s*:\s*([0-9]{1,2})\s*:\s*([0-9]{1,2})\s*", candidate)
         if match is None:
             continue

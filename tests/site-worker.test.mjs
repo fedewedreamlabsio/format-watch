@@ -8,7 +8,7 @@ const now = Math.floor(Date.now() / 1000);
 const claims = {
   aud: audience,
   iss: issuer,
-  sub: "repo:fedewedreamlabsio/format-watch:ref:refs/heads/main",
+  sub: "repo:fedewedreamlabsio@185622420/format-watch@1492404523:ref:refs/heads/main",
   repository_id: "1492404523",
   ref: "refs/heads/main",
   workflow_ref: "fedewedreamlabsio/format-watch/.github/workflows/refresh-library.yml@refs/heads/main",

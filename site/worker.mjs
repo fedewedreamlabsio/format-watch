@@ -1,6 +1,7 @@
 const REPOSITORY = "fedewedreamlabsio/format-watch";
 const REPOSITORY_ID = "1492404523";
 const REF = "refs/heads/main";
+const SUBJECT = "repo:fedewedreamlabsio@185622420/format-watch@" + REPOSITORY_ID + ":ref:" + REF;
 const WORKFLOW = REPOSITORY + "/.github/workflows/refresh-library.yml@" + REF;
 const OIDC_ISSUER = "https://token.actions.githubusercontent.com";
 const AUDIENCE = "https://format-watch.cosmokappa.chatgpt.site/api/monid";
@@ -30,12 +31,12 @@ export async function allowedWorkflow(authorization, fetchKeys = fetch, now = Da
     if (
       alg !== "RS256" || typeof kid !== "string" ||
       claims.iss !== OIDC_ISSUER || claims.aud !== AUDIENCE ||
-      claims.sub !== "repo:" + REPOSITORY + ":ref:" + REF ||
+      claims.sub !== SUBJECT ||
       claims.repository_id !== REPOSITORY_ID || claims.ref !== REF ||
       claims.workflow_ref !== WORKFLOW ||
       !["schedule", "workflow_dispatch"].includes(claims.event_name) ||
-      !Number.isInteger(claims.exp) || claims.exp <= now || claims.exp > now + 600 ||
-      !Number.isInteger(claims.nbf) || claims.nbf > now + 10
+      !Number.isInteger(claims.exp) || claims.exp <= now ||
+      !Number.isInteger(claims.nbf) || claims.nbf > now + 10 || claims.exp - claims.nbf > 600
     ) return false;
     if (!keys || now >= keysExpire) {
       const response = await fetchKeys(OIDC_ISSUER + "/.well-known/jwks", { redirect: "error" });
