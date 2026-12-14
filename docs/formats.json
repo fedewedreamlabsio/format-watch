@@ -157,8 +157,8 @@
         "tell viewers how to find it"
       ],
       "id": "592969308cb87166",
-      "recentCreators": 7,
-      "recentClips": 8,
+      "recentCreators": 6,
+      "recentClips": 7,
       "lastSeen": "2026-12-09T22:16:17+00:00"
     },
     {
@@ -635,15 +635,15 @@
     }
   ],
   "latestRun": {
-    "updatedAt": "2026-12-13T19:58:29+00:00",
-    "windowStart": "2026-12-06T19:58:29+00:00",
+    "updatedAt": "2026-12-14T22:45:46+00:00",
+    "windowStart": "2026-12-07T22:45:46+00:00",
     "keywords": 12,
     "searches": 36,
-    "uniquePosts": 423,
-    "analyzedPosts": 56,
-    "relevantPosts": 34,
-    "relevantCreators": 34,
-    "transcripts": 6,
-    "patterns": 1
+    "uniquePosts": 467,
+    "analyzedPosts": 52,
+    "relevantPosts": 23,
+    "relevantCreators": 23,
+    "transcripts": 5,
+    "patterns": 0
   }
 }
