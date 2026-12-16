@@ -8,6 +8,54 @@
   "transcripts": 8,
   "formats": [
     {
+      "id": "168682b66757f9d3",
+      "title": "Shares a personal origin story, then invites audience reflection or participation",
+      "beats": [
+        "shares a personal origin story",
+        "invites audience reflection or participation"
+      ],
+      "clips": [
+        {
+          "url": "https://www.tiktok.com/@jjgerrish/video/7718106512207432982",
+          "creator": "jjgerrish",
+          "postedAt": "2026-12-11T17:55:13+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "so I started building Framer website templates on the side of my 9-to-5",
+            "and posting my journey on X built an audience that got me paid by brands."
+          ],
+          "sourceFingerprint": "be3ea702f99f1c539d796b4a929963d01d0c9d56d6531e46985b77150fc19d53"
+        },
+        {
+          "url": "https://www.tiktok.com/@bruce.vanzyl/video/7717320001790676237",
+          "creator": "bruce.vanzyl",
+          "postedAt": "2026-12-09T15:03:07+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "picks a few ideas",
+            "it brings it back to me."
+          ],
+          "sourceFingerprint": "24276088a09880830753a423bd65b58d30be23b0de7864d56265d6177eda2bff"
+        },
+        {
+          "url": "https://www.tiktok.com/@tai_the_app_guy/video/7716992451910569249",
+          "creator": "tai_the_app_guy",
+          "postedAt": "2026-12-08T17:52:09+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "My first app made… 😬 Built it on my commute",
+            "Wait for the number 💷 **Pinned comment:** Guess how much YOUR first app would make 👇 And what would you build?"
+          ],
+          "sourceFingerprint": "b4227d3466d15aee5b9acb82955dd1b60f3ab0df71482a24fc4259e53dc534d4"
+        }
+      ],
+      "creators": 3,
+      "clipCount": 3,
+      "recentCreators": 1,
+      "recentClips": 1,
+      "lastSeen": "2026-12-11T17:55:13+00:00"
+    },
+    {
       "title": "Reveal the app and tell people where to get it",
       "description": "Introduce the release, give people a reason to care, and tell them when or where they can try it.",
       "creators": 15,
@@ -157,57 +205,9 @@
         "tell viewers how to find it"
       ],
       "id": "592969308cb87166",
-      "recentCreators": 5,
-      "recentClips": 5,
+      "recentCreators": 1,
+      "recentClips": 1,
       "lastSeen": "2026-12-09T22:16:17+00:00"
-    },
-    {
-      "id": "168682b66757f9d3",
-      "title": "Shares a personal origin story, then invites audience reflection or participation",
-      "beats": [
-        "shares a personal origin story",
-        "invites audience reflection or participation"
-      ],
-      "clips": [
-        {
-          "url": "https://www.tiktok.com/@jjgerrish/video/7718106512207432982",
-          "creator": "jjgerrish",
-          "postedAt": "2026-12-11T17:55:13+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "so I started building Framer website templates on the side of my 9-to-5",
-            "and posting my journey on X built an audience that got me paid by brands."
-          ],
-          "sourceFingerprint": "be3ea702f99f1c539d796b4a929963d01d0c9d56d6531e46985b77150fc19d53"
-        },
-        {
-          "url": "https://www.tiktok.com/@bruce.vanzyl/video/7717320001790676237",
-          "creator": "bruce.vanzyl",
-          "postedAt": "2026-12-09T15:03:07+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "picks a few ideas",
-            "it brings it back to me."
-          ],
-          "sourceFingerprint": "24276088a09880830753a423bd65b58d30be23b0de7864d56265d6177eda2bff"
-        },
-        {
-          "url": "https://www.tiktok.com/@tai_the_app_guy/video/7716992451910569249",
-          "creator": "tai_the_app_guy",
-          "postedAt": "2026-12-08T17:52:09+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "My first app made… 😬 Built it on my commute",
-            "Wait for the number 💷 **Pinned comment:** Guess how much YOUR first app would make 👇 And what would you build?"
-          ],
-          "sourceFingerprint": "b4227d3466d15aee5b9acb82955dd1b60f3ab0df71482a24fc4259e53dc534d4"
-        }
-      ],
-      "creators": 3,
-      "clipCount": 3,
-      "recentCreators": 2,
-      "recentClips": 2,
-      "lastSeen": "2026-12-11T17:55:13+00:00"
     },
     {
       "title": "Show a problem, then demo the fix",
@@ -635,15 +635,15 @@
     }
   ],
   "latestRun": {
-    "updatedAt": "2026-12-16T01:15:08+00:00",
-    "windowStart": "2026-12-09T01:15:08+00:00",
+    "updatedAt": "2026-12-16T16:00:23+00:00",
+    "windowStart": "2026-12-09T16:00:23+00:00",
     "keywords": 12,
     "searches": 36,
-    "uniquePosts": 394,
-    "analyzedPosts": 55,
-    "relevantPosts": 29,
-    "relevantCreators": 29,
-    "transcripts": 0,
+    "uniquePosts": 448,
+    "analyzedPosts": 60,
+    "relevantPosts": 28,
+    "relevantCreators": 28,
+    "transcripts": 2,
     "patterns": 0
   }
 }
