@@ -99,8 +99,8 @@
       ],
       "creators": 3,
       "clipCount": 3,
-      "recentCreators": 3,
-      "recentClips": 3,
+      "recentCreators": 2,
+      "recentClips": 2,
       "lastSeen": "2026-12-16T16:57:08+00:00"
     },
     {
@@ -731,15 +731,15 @@
     }
   ],
   "latestRun": {
-    "updatedAt": "2026-12-17T11:43:52+00:00",
-    "windowStart": "2026-12-10T11:43:52+00:00",
+    "updatedAt": "2026-12-18T11:23:20+00:00",
+    "windowStart": "2026-12-11T11:23:20+00:00",
     "keywords": 12,
     "searches": 36,
-    "uniquePosts": 398,
-    "analyzedPosts": 59,
-    "relevantPosts": 36,
-    "relevantCreators": 36,
+    "uniquePosts": 430,
+    "analyzedPosts": 54,
+    "relevantPosts": 26,
+    "relevantCreators": 26,
     "transcripts": 2,
-    "patterns": 2
+    "patterns": 0
   }
 }
