@@ -8,6 +8,54 @@
   "transcripts": 8,
   "formats": [
     {
+      "id": "5952d57d53ecae30",
+      "title": "Begin with an idea, then build from there",
+      "beats": [
+        "begin with an idea",
+        "build from there"
+      ],
+      "clips": [
+        {
+          "url": "https://www.tiktok.com/@brunohqapps/video/7721660557115378945",
+          "creator": "brunohqapps",
+          "postedAt": "2026-12-21T07:47:04+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "From Idea to App Store I started with an idea",
+            "With the help of AI"
+          ],
+          "sourceFingerprint": "3de1cadb9017d4072e123954faa50e51dbab24b12326b8b5bbe797153b46cd9f"
+        },
+        {
+          "url": "https://www.tiktok.com/@checkeredapp/video/7720063052510448927",
+          "creator": "checkeredapp",
+          "postedAt": "2026-12-17T00:27:44+00:00",
+          "evidence": "Spoken transcript",
+          "quotes": [
+            "So now I'm building my first app.",
+            "So I'm building checkered."
+          ],
+          "sourceFingerprint": "f4c84392f555d484ab6899342bd7fd4a9851ec59635c033af82db4156ab3eee5"
+        },
+        {
+          "url": "https://www.tiktok.com/@tai_the_app_guy/video/7719894732075306262",
+          "creator": "tai_the_app_guy",
+          "postedAt": "2026-12-16T13:34:27+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "Whether it's an idea you've had for years",
+            "Let's see what we can come up with together!"
+          ],
+          "sourceFingerprint": "ba14c8da4aecef557f43bda5be1ca1b6cc11ea26fb0a61a640b73f66a9926b05"
+        }
+      ],
+      "creators": 3,
+      "clipCount": 3,
+      "recentCreators": 3,
+      "recentClips": 3,
+      "lastSeen": "2026-12-21T07:47:04+00:00"
+    },
+    {
       "id": "3897b9a9ca5ab911",
       "title": "Reveal a project in progress, then invite audience participation",
       "beats": [
@@ -779,14 +827,14 @@
     }
   ],
   "latestRun": {
-    "updatedAt": "2026-12-21T13:02:41+00:00",
-    "windowStart": "2026-12-14T13:02:41+00:00",
+    "updatedAt": "2026-12-22T12:44:41+00:00",
+    "windowStart": "2026-12-15T12:44:41+00:00",
     "keywords": 12,
     "searches": 36,
-    "uniquePosts": 391,
-    "analyzedPosts": 44,
-    "relevantPosts": 27,
-    "relevantCreators": 27,
+    "uniquePosts": 389,
+    "analyzedPosts": 62,
+    "relevantPosts": 34,
+    "relevantCreators": 34,
     "transcripts": 3,
     "patterns": 1
   }
