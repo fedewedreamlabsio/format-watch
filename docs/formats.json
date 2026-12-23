@@ -104,54 +104,6 @@
       "lastSeen": "2026-12-19T23:28:16+00:00"
     },
     {
-      "id": "d6bff21df4be746a",
-      "title": "Reveal the core vision and journey, then highlight ongoing commitment and future scope",
-      "beats": [
-        "reveal the core vision and journey",
-        "highlight ongoing commitment and future scope"
-      ],
-      "clips": [
-        {
-          "url": "https://www.tiktok.com/@mc_superfly/video/7720077140909116703",
-          "creator": "mc_superfly",
-          "postedAt": "2026-12-17T01:22:19+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "This film introduces the vision behind ANOMALY and ALOZA (something different from the usual apps and tools) and walks through the real engineering work complet",
-            "from the active R&D and long-term goals still ahead."
-          ],
-          "sourceFingerprint": "a4c6ce43d2eed33267313886ad7c0cbbd317a0e25840499edd669f3713bddc39"
-        },
-        {
-          "url": "https://www.tiktok.com/@umarnasrullah_official/video/7719617175425731841",
-          "creator": "umarnasrullah_official",
-          "postedAt": "2026-12-16T06:30:00+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "and I'm sharing the whole process",
-            "Follow to watch my game dev journey day by day 🚀 #softwareengineer"
-          ],
-          "sourceFingerprint": "2900c95d95094c157def702b1e3228698a4a92a9c58a09812705398fc80e5194"
-        },
-        {
-          "url": "https://www.tiktok.com/@sndrstln.28/video/7718397640555121928",
-          "creator": "sndrstln.28",
-          "postedAt": "2026-12-12T12:44:59+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "but I built Kosmika from scratch with one purpose in mind",
-            "All future updates are included in your lifetime membership."
-          ],
-          "sourceFingerprint": "79fe644aac55d082f2b3c72b6dc730943e11256415662ccf12a8ef8a489a3d48"
-        }
-      ],
-      "creators": 3,
-      "clipCount": 3,
-      "recentCreators": 2,
-      "recentClips": 2,
-      "lastSeen": "2026-12-17T01:22:19+00:00"
-    },
-    {
       "id": "91905eec3fdf1c76",
       "title": "Introduce a personal project origin, then invite action or engagement",
       "beats": [
@@ -198,6 +150,54 @@
       "recentCreators": 2,
       "recentClips": 2,
       "lastSeen": "2026-12-16T16:57:08+00:00"
+    },
+    {
+      "id": "d6bff21df4be746a",
+      "title": "Reveal the core vision and journey, then highlight ongoing commitment and future scope",
+      "beats": [
+        "reveal the core vision and journey",
+        "highlight ongoing commitment and future scope"
+      ],
+      "clips": [
+        {
+          "url": "https://www.tiktok.com/@mc_superfly/video/7720077140909116703",
+          "creator": "mc_superfly",
+          "postedAt": "2026-12-17T01:22:19+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "This film introduces the vision behind ANOMALY and ALOZA (something different from the usual apps and tools) and walks through the real engineering work complet",
+            "from the active R&D and long-term goals still ahead."
+          ],
+          "sourceFingerprint": "a4c6ce43d2eed33267313886ad7c0cbbd317a0e25840499edd669f3713bddc39"
+        },
+        {
+          "url": "https://www.tiktok.com/@umarnasrullah_official/video/7719617175425731841",
+          "creator": "umarnasrullah_official",
+          "postedAt": "2026-12-16T06:30:00+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "and I'm sharing the whole process",
+            "Follow to watch my game dev journey day by day 🚀 #softwareengineer"
+          ],
+          "sourceFingerprint": "2900c95d95094c157def702b1e3228698a4a92a9c58a09812705398fc80e5194"
+        },
+        {
+          "url": "https://www.tiktok.com/@sndrstln.28/video/7718397640555121928",
+          "creator": "sndrstln.28",
+          "postedAt": "2026-12-12T12:44:59+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "but I built Kosmika from scratch with one purpose in mind",
+            "All future updates are included in your lifetime membership."
+          ],
+          "sourceFingerprint": "79fe644aac55d082f2b3c72b6dc730943e11256415662ccf12a8ef8a489a3d48"
+        }
+      ],
+      "creators": 3,
+      "clipCount": 3,
+      "recentCreators": 1,
+      "recentClips": 1,
+      "lastSeen": "2026-12-17T01:22:19+00:00"
     },
     {
       "id": "168682b66757f9d3",
@@ -827,15 +827,15 @@
     }
   ],
   "latestRun": {
-    "updatedAt": "2026-12-22T12:44:41+00:00",
-    "windowStart": "2026-12-15T12:44:41+00:00",
+    "updatedAt": "2026-12-23T12:22:14+00:00",
+    "windowStart": "2026-12-16T12:22:14+00:00",
     "keywords": 12,
     "searches": 36,
-    "uniquePosts": 389,
-    "analyzedPosts": 62,
+    "uniquePosts": 401,
+    "analyzedPosts": 60,
     "relevantPosts": 34,
     "relevantCreators": 34,
-    "transcripts": 3,
-    "patterns": 1
+    "transcripts": 4,
+    "patterns": 0
   }
 }
