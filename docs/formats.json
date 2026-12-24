@@ -8,54 +8,6 @@
   "transcripts": 8,
   "formats": [
     {
-      "id": "5952d57d53ecae30",
-      "title": "Begin with an idea, then build from there",
-      "beats": [
-        "begin with an idea",
-        "build from there"
-      ],
-      "clips": [
-        {
-          "url": "https://www.tiktok.com/@brunohqapps/video/7721660557115378945",
-          "creator": "brunohqapps",
-          "postedAt": "2026-12-21T07:47:04+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "From Idea to App Store I started with an idea",
-            "With the help of AI"
-          ],
-          "sourceFingerprint": "3de1cadb9017d4072e123954faa50e51dbab24b12326b8b5bbe797153b46cd9f"
-        },
-        {
-          "url": "https://www.tiktok.com/@checkeredapp/video/7720063052510448927",
-          "creator": "checkeredapp",
-          "postedAt": "2026-12-17T00:27:44+00:00",
-          "evidence": "Spoken transcript",
-          "quotes": [
-            "So now I'm building my first app.",
-            "So I'm building checkered."
-          ],
-          "sourceFingerprint": "f4c84392f555d484ab6899342bd7fd4a9851ec59635c033af82db4156ab3eee5"
-        },
-        {
-          "url": "https://www.tiktok.com/@tai_the_app_guy/video/7719894732075306262",
-          "creator": "tai_the_app_guy",
-          "postedAt": "2026-12-16T13:34:27+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "Whether it's an idea you've had for years",
-            "Let's see what we can come up with together!"
-          ],
-          "sourceFingerprint": "ba14c8da4aecef557f43bda5be1ca1b6cc11ea26fb0a61a640b73f66a9926b05"
-        }
-      ],
-      "creators": 3,
-      "clipCount": 3,
-      "recentCreators": 3,
-      "recentClips": 3,
-      "lastSeen": "2026-12-21T07:47:04+00:00"
-    },
-    {
       "id": "3897b9a9ca5ab911",
       "title": "Reveal a project in progress, then invite audience participation",
       "beats": [
@@ -99,57 +51,57 @@
       ],
       "creators": 3,
       "clipCount": 3,
-      "recentCreators": 3,
-      "recentClips": 3,
+      "recentCreators": 2,
+      "recentClips": 2,
       "lastSeen": "2026-12-19T23:28:16+00:00"
     },
     {
-      "id": "91905eec3fdf1c76",
-      "title": "Introduce a personal project origin, then invite action or engagement",
+      "id": "5952d57d53ecae30",
+      "title": "Begin with an idea, then build from there",
       "beats": [
-        "introduce a personal project origin",
-        "invite action or engagement"
+        "begin with an idea",
+        "build from there"
       ],
       "clips": [
         {
-          "url": "https://www.tiktok.com/@stillpulsing/video/7719947047083740455",
-          "creator": "stillpulsing",
-          "postedAt": "2026-12-16T16:57:08+00:00",
+          "url": "https://www.tiktok.com/@brunohqapps/video/7721660557115378945",
+          "creator": "brunohqapps",
+          "postedAt": "2026-12-21T07:47:04+00:00",
           "evidence": "Caption",
           "quotes": [
-            "Now it's time to develop the full version of Throwaways:",
-            "Make sure to wishlist Throwaways:"
+            "From Idea to App Store I started with an idea",
+            "With the help of AI"
           ],
-          "sourceFingerprint": "d8009d8a8a5554b401c876d1079996f2e733575ea1cafe1761394e5caa21e139"
+          "sourceFingerprint": "3de1cadb9017d4072e123954faa50e51dbab24b12326b8b5bbe797153b46cd9f"
         },
         {
-          "url": "https://www.tiktok.com/@ashley.ann.gillet26/video/7719934904741547277",
-          "creator": "ashley.ann.gillet26",
-          "postedAt": "2026-12-16T16:10:27+00:00",
-          "evidence": "Caption",
+          "url": "https://www.tiktok.com/@checkeredapp/video/7720063052510448927",
+          "creator": "checkeredapp",
+          "postedAt": "2026-12-17T00:27:44+00:00",
+          "evidence": "Spoken transcript",
           "quotes": [
-            "juggling ten apps",
-            "It's free to join"
+            "So now I'm building my first app.",
+            "So I'm building checkered."
           ],
-          "sourceFingerprint": "ebf1a1157339d77b7c44e8f8ceb7c8763179d1a9a96d4f372c77a5a693b4ccc6"
+          "sourceFingerprint": "f4c84392f555d484ab6899342bd7fd4a9851ec59635c033af82db4156ab3eee5"
         },
         {
-          "url": "https://www.tiktok.com/@adriwavyy/video/7717866469408673055",
-          "creator": "adriwavyy",
-          "postedAt": "2026-12-11T02:23:47+00:00",
+          "url": "https://www.tiktok.com/@tai_the_app_guy/video/7719894732075306262",
+          "creator": "tai_the_app_guy",
+          "postedAt": "2026-12-16T13:34:27+00:00",
           "evidence": "Caption",
           "quotes": [
-            "so a year ago I started building the app I wished existed.",
-            "link in bio 💜 | Women Seeking Women 🌈"
+            "Whether it's an idea you've had for years",
+            "Let's see what we can come up with together!"
           ],
-          "sourceFingerprint": "29ac4ef6956d27e95d49d6e21d1840b6ed43f3c4d591b2571f2e3fc684ac066e"
+          "sourceFingerprint": "ba14c8da4aecef557f43bda5be1ca1b6cc11ea26fb0a61a640b73f66a9926b05"
         }
       ],
       "creators": 3,
       "clipCount": 3,
-      "recentCreators": 2,
-      "recentClips": 2,
-      "lastSeen": "2026-12-16T16:57:08+00:00"
+      "recentCreators": 1,
+      "recentClips": 1,
+      "lastSeen": "2026-12-21T07:47:04+00:00"
     },
     {
       "id": "d6bff21df4be746a",
@@ -195,9 +147,57 @@
       ],
       "creators": 3,
       "clipCount": 3,
-      "recentCreators": 1,
-      "recentClips": 1,
+      "recentCreators": 0,
+      "recentClips": 0,
       "lastSeen": "2026-12-17T01:22:19+00:00"
+    },
+    {
+      "id": "91905eec3fdf1c76",
+      "title": "Introduce a personal project origin, then invite action or engagement",
+      "beats": [
+        "introduce a personal project origin",
+        "invite action or engagement"
+      ],
+      "clips": [
+        {
+          "url": "https://www.tiktok.com/@stillpulsing/video/7719947047083740455",
+          "creator": "stillpulsing",
+          "postedAt": "2026-12-16T16:57:08+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "Now it's time to develop the full version of Throwaways:",
+            "Make sure to wishlist Throwaways:"
+          ],
+          "sourceFingerprint": "d8009d8a8a5554b401c876d1079996f2e733575ea1cafe1761394e5caa21e139"
+        },
+        {
+          "url": "https://www.tiktok.com/@ashley.ann.gillet26/video/7719934904741547277",
+          "creator": "ashley.ann.gillet26",
+          "postedAt": "2026-12-16T16:10:27+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "juggling ten apps",
+            "It's free to join"
+          ],
+          "sourceFingerprint": "ebf1a1157339d77b7c44e8f8ceb7c8763179d1a9a96d4f372c77a5a693b4ccc6"
+        },
+        {
+          "url": "https://www.tiktok.com/@adriwavyy/video/7717866469408673055",
+          "creator": "adriwavyy",
+          "postedAt": "2026-12-11T02:23:47+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "so a year ago I started building the app I wished existed.",
+            "link in bio 💜 | Women Seeking Women 🌈"
+          ],
+          "sourceFingerprint": "29ac4ef6956d27e95d49d6e21d1840b6ed43f3c4d591b2571f2e3fc684ac066e"
+        }
+      ],
+      "creators": 3,
+      "clipCount": 3,
+      "recentCreators": 0,
+      "recentClips": 0,
+      "lastSeen": "2026-12-16T16:57:08+00:00"
     },
     {
       "id": "168682b66757f9d3",
@@ -827,15 +827,15 @@
     }
   ],
   "latestRun": {
-    "updatedAt": "2026-12-23T12:22:14+00:00",
-    "windowStart": "2026-12-16T12:22:14+00:00",
+    "updatedAt": "2026-12-24T12:30:56+00:00",
+    "windowStart": "2026-12-17T12:30:56+00:00",
     "keywords": 12,
     "searches": 36,
-    "uniquePosts": 401,
-    "analyzedPosts": 60,
-    "relevantPosts": 34,
-    "relevantCreators": 34,
-    "transcripts": 4,
+    "uniquePosts": 425,
+    "analyzedPosts": 48,
+    "relevantPosts": 23,
+    "relevantCreators": 23,
+    "transcripts": 2,
     "patterns": 0
   }
 }
