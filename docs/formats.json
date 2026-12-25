@@ -8,6 +8,54 @@
   "transcripts": 8,
   "formats": [
     {
+      "id": "ebaec1994b6e5c59",
+      "title": "Begin with a simple mission, then launch before perfection",
+      "beats": [
+        "begin with a simple mission",
+        "launch before perfection"
+      ],
+      "clips": [
+        {
+          "url": "https://www.tiktok.com/@mamasvillage.ai/video/7721444846052920579",
+          "creator": "mamasvillage.ai",
+          "postedAt": "2026-12-20T17:49:39+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "I started Boyce with a simple mission:",
+            "We’re aiming to launch around Mother’s Day 2027"
+          ],
+          "sourceFingerprint": "bfca3e0dcab5ae49e4bebe9f0cf94505e6a3a6efb4e5a255ec9f4c7ce1227034"
+        },
+        {
+          "url": "https://www.tiktok.com/@rosscarded/video/7721424477426355469",
+          "creator": "rosscarded",
+          "postedAt": "2026-12-20T16:30:55+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "You don't need to code to start.",
+            "Launch before it feels ready."
+          ],
+          "sourceFingerprint": "3ceebe4e7cd1d9950ed4e74401db5bcbe44bf04fde5bf9cd3570a7801eab393f"
+        },
+        {
+          "url": "https://www.tiktok.com/@bianca.build/video/7721024331584654598",
+          "creator": "bianca.build",
+          "postedAt": "2026-12-19T14:37:52+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "i built a soccer app in 60 seconds with no coding ⚽ step 1:",
+            "press launch step 3:"
+          ],
+          "sourceFingerprint": "927da08b462323bbd6aa061047d5dc9a606f49ae090a1778484e4df7d6a535ae"
+        }
+      ],
+      "creators": 3,
+      "clipCount": 3,
+      "recentCreators": 3,
+      "recentClips": 3,
+      "lastSeen": "2026-12-20T17:49:39+00:00"
+    },
+    {
       "id": "3897b9a9ca5ab911",
       "title": "Reveal a project in progress, then invite audience participation",
       "beats": [
@@ -827,15 +875,15 @@
     }
   ],
   "latestRun": {
-    "updatedAt": "2026-12-24T12:30:56+00:00",
-    "windowStart": "2026-12-17T12:30:56+00:00",
+    "updatedAt": "2026-12-25T12:16:37+00:00",
+    "windowStart": "2026-12-18T12:16:37+00:00",
     "keywords": 12,
     "searches": 36,
-    "uniquePosts": 425,
-    "analyzedPosts": 48,
-    "relevantPosts": 23,
-    "relevantCreators": 23,
-    "transcripts": 2,
-    "patterns": 0
+    "uniquePosts": 414,
+    "analyzedPosts": 47,
+    "relevantPosts": 24,
+    "relevantCreators": 24,
+    "transcripts": 4,
+    "patterns": 1
   }
 }
