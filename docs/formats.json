@@ -56,54 +56,6 @@
       "lastSeen": "2026-12-20T17:49:39+00:00"
     },
     {
-      "id": "3897b9a9ca5ab911",
-      "title": "Reveal a project in progress, then invite audience participation",
-      "beats": [
-        "reveal a project in progress",
-        "invite audience participation"
-      ],
-      "clips": [
-        {
-          "url": "https://www.tiktok.com/@coachlacy/video/7721160989231582495",
-          "creator": "coachlacy",
-          "postedAt": "2026-12-19T23:28:16+00:00",
-          "evidence": "Caption",
-          "quotes": [
-            "We’ve been working on the new Morning Moon site for a month",
-            "😂🌙 Watch the sky when you scroll."
-          ],
-          "sourceFingerprint": "37fa014c02db72123e3a54682cf7d3bc31adf769bfebae45732a984456a46cc7"
-        },
-        {
-          "url": "https://www.tiktok.com/@thelexijourney/video/7720827512208559412",
-          "creator": "thelexijourney",
-          "postedAt": "2026-12-19T01:54:27+00:00",
-          "evidence": "Spoken transcript",
-          "quotes": [
-            "I built this app",
-            "I'm trying to get some creators involved."
-          ],
-          "sourceFingerprint": "982fcfde50c0d378d7b62825ed50f63e1abb51080ac9160cfe1c999b9fb1944d"
-        },
-        {
-          "url": "https://www.tiktok.com/@checkeredapp/video/7720063052510448927",
-          "creator": "checkeredapp",
-          "postedAt": "2026-12-17T00:27:44+00:00",
-          "evidence": "Spoken transcript",
-          "quotes": [
-            "So now I'm building my first app.",
-            "so come along for the ride and let me know what car I should add next."
-          ],
-          "sourceFingerprint": "f4c84392f555d484ab6899342bd7fd4a9851ec59635c033af82db4156ab3eee5"
-        }
-      ],
-      "creators": 3,
-      "clipCount": 3,
-      "recentCreators": 2,
-      "recentClips": 2,
-      "lastSeen": "2026-12-19T23:28:16+00:00"
-    },
-    {
       "id": "5952d57d53ecae30",
       "title": "Begin with an idea, then build from there",
       "beats": [
@@ -150,6 +102,54 @@
       "recentCreators": 1,
       "recentClips": 1,
       "lastSeen": "2026-12-21T07:47:04+00:00"
+    },
+    {
+      "id": "3897b9a9ca5ab911",
+      "title": "Reveal a project in progress, then invite audience participation",
+      "beats": [
+        "reveal a project in progress",
+        "invite audience participation"
+      ],
+      "clips": [
+        {
+          "url": "https://www.tiktok.com/@coachlacy/video/7721160989231582495",
+          "creator": "coachlacy",
+          "postedAt": "2026-12-19T23:28:16+00:00",
+          "evidence": "Caption",
+          "quotes": [
+            "We’ve been working on the new Morning Moon site for a month",
+            "😂🌙 Watch the sky when you scroll."
+          ],
+          "sourceFingerprint": "37fa014c02db72123e3a54682cf7d3bc31adf769bfebae45732a984456a46cc7"
+        },
+        {
+          "url": "https://www.tiktok.com/@thelexijourney/video/7720827512208559412",
+          "creator": "thelexijourney",
+          "postedAt": "2026-12-19T01:54:27+00:00",
+          "evidence": "Spoken transcript",
+          "quotes": [
+            "I built this app",
+            "I'm trying to get some creators involved."
+          ],
+          "sourceFingerprint": "982fcfde50c0d378d7b62825ed50f63e1abb51080ac9160cfe1c999b9fb1944d"
+        },
+        {
+          "url": "https://www.tiktok.com/@checkeredapp/video/7720063052510448927",
+          "creator": "checkeredapp",
+          "postedAt": "2026-12-17T00:27:44+00:00",
+          "evidence": "Spoken transcript",
+          "quotes": [
+            "So now I'm building my first app.",
+            "so come along for the ride and let me know what car I should add next."
+          ],
+          "sourceFingerprint": "f4c84392f555d484ab6899342bd7fd4a9851ec59635c033af82db4156ab3eee5"
+        }
+      ],
+      "creators": 3,
+      "clipCount": 3,
+      "recentCreators": 1,
+      "recentClips": 1,
+      "lastSeen": "2026-12-19T23:28:16+00:00"
     },
     {
       "id": "d6bff21df4be746a",
@@ -875,15 +875,15 @@
     }
   ],
   "latestRun": {
-    "updatedAt": "2026-12-25T12:16:37+00:00",
-    "windowStart": "2026-12-18T12:16:37+00:00",
+    "updatedAt": "2026-12-26T11:43:35+00:00",
+    "windowStart": "2026-12-19T11:43:35+00:00",
     "keywords": 12,
     "searches": 36,
-    "uniquePosts": 414,
-    "analyzedPosts": 47,
+    "uniquePosts": 367,
+    "analyzedPosts": 49,
     "relevantPosts": 24,
     "relevantCreators": 24,
-    "transcripts": 4,
-    "patterns": 1
+    "transcripts": 2,
+    "patterns": 0
   }
 }
